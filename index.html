@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="29K1FC – đội bóng phong trào Long Biên, Hà Nội. Lịch đấu, kết quả, chỉ số cầu thủ, luật đội và quỹ đội.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>29K1FC</title>
+<link rel="icon" href="img/avatar.png">
+<link rel="apple-touch-icon" href="img/avatar.png">
+<meta property="og:image" content="img/avatar.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: club-site shell — navy matchday band, sticky tab bar, one view at a time; card grids collapse to one column on phones */
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --surface-2: #e4e9f2; --fg: #0c1626; --muted: #55627a; --line: #d2d9e5;
+  --accent: #1f4fd1; --accent-ink: #ffffff; --accent-soft: #dfe7fb;
+  --gold: #b87c06; --gold-soft: #fbefd2; --pitch: #2b8550; --pitch-soft: #dcefe3;
+  --win: #1d8448; --draw: #a8720c; --loss: #c03636; --opp: #b0279b;
+  --band: #0b1730; --band-2: #12224a; --band-fg: #f1f4fa; --band-muted: #9fb0cf; --band-line: #253a66;
+  --medal-1: #f2c94c; --medal-2: #c9d1dc; --medal-3: #d39a6a; --medal-ink: #1d1a14;
+  --card-red-a: #8b1219; --card-red-b: #5e0a10;
+  --card-gold-a: #f6dc8d; --card-gold-b: #c08f2c; --card-gold-ink: #261a03;
+  --card-blue-a: #dbe6fb; --card-blue-b: #8fa6d4; --card-blue-ink: #0d1830;
+  --card-old-a: #e2d6c8; --card-old-b: #a68c70; --card-old-ink: #2a1c0d;
+  --display: 'Big Shoulders Display', 'Be Vietnam Pro', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070d1a; --surface: #0f182b; --surface-2: #17233b; --fg: #e8edf6; --muted: #95a3bc; --line: #24324e;
+    --accent: #7097ff; --accent-ink: #06102a; --accent-soft: #18264a;
+    --gold: #f0b43c; --gold-soft: #2e2510; --pitch: #52c282; --pitch-soft: #12301f;
+    --win: #45c27a; --draw: #e5ac3d; --loss: #f06b6b; --opp: #e276d2;
+    --band: #050b18; --band-2: #0d1a38; --band-fg: #f1f4fa; --band-muted: #8ea0c4; --band-line: #1f3360;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070d1a; --surface: #0f182b; --surface-2: #17233b; --fg: #e8edf6; --muted: #95a3bc; --line: #24324e;
+  --accent: #7097ff; --accent-ink: #06102a; --accent-soft: #18264a;
+  --gold: #f0b43c; --gold-soft: #2e2510; --pitch: #52c282; --pitch-soft: #12301f;
+  --win: #45c27a; --draw: #e5ac3d; --loss: #f06b6b; --opp: #e276d2;
+  --band: #050b18; --band-2: #0d1a38; --band-fg: #f1f4fa; --band-muted: #8ea0c4; --band-line: #1f3360;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* Top band + nav */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--band); color: var(--band-fg); border-bottom: 1px solid var(--band-line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; flex-shrink: 0; }
+.brand img { width: 40px; height: 40px; border-radius: 9px; object-fit: cover; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
+.tabs.more-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 64px); mask-image: linear-gradient(to right, transparent, #000 64px); }
+.tabs.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent); }
+.tabs a { color: var(--band-muted); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+.tabs a:hover { color: var(--band-fg); }
+.tabs a[aria-current="page"] { background: var(--band-fg); color: var(--band); }
+.tabs a .lock { font-size: 11px; opacity: .7; margin-left: 4px; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 140% at 85% 0%, var(--band-2) 0%, var(--band) 60%); color: var(--band-fg); overflow: hidden; position: relative; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; padding-block: 40px 44px; position: relative; }
+.hero .pitch { position: absolute; inset: 0; opacity: .07; pointer-events: none; }
+.hero h1 { font-family: var(--display); font-weight: 900; font-size: clamp(64px, 12vw, 128px); line-height: .86; letter-spacing: .01em; }
+.hero .lede { color: var(--band-muted); font-size: 17px; max-width: 34em; margin: 16px 0 24px; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--band-line); color: var(--band-fg); background: rgba(255,255,255,.04); }
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--band-line); border: 1px solid var(--band-line); border-radius: var(--r); overflow: hidden; align-self: end; }
+.hero-stats div { background: var(--band); padding: 16px 18px; }
+.hero-stats b { display: block; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; }
+.hero-stats span { font-size: 13px; color: var(--band-muted); }
+
+/* Generic */
+main { padding-block: 28px 64px; }
+.view { display: grid; gap: 28px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sec-head h2 { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid2.split { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 16px; }
+.pager button { min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.pager button[aria-current="page"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager .gap { color: var(--muted); padding: 0 2px; }
+.pager-info { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin-top: 10px; }
+.pager-info .seg button { padding: 3px 10px; font-size: 12px; }
+.pill { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 6px; font-weight: 700; font-size: 13px; color: #fff; }
+.pill.W { background: var(--win); } .pill.D { background: var(--draw); } .pill.L { background: var(--loss); }
+.pill.off, .pill.I { background: var(--muted); }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.mvp { background: var(--gold-soft); color: var(--gold); }
+.tag.gk { background: var(--pitch-soft); color: var(--pitch); }
+.tag.ctt { background: var(--gold-soft); color: var(--gold); }
+.tag.opp { border: 1px solid var(--opp); color: var(--opp); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 10px 16px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.btn svg { width: 16px; height: 16px; }
+
+/* Next match */
+.next { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.next .date { text-align: center; border-right: 1px solid var(--line); padding-right: 18px; }
+.next .date b { display: block; font-family: var(--display); font-weight: 900; font-size: 44px; line-height: .9; }
+.next .vs { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.05; }
+.form { display: flex; gap: 4px; }
+
+/* Match list */
+.match { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; }
+.match:first-child { border-top: 0; }
+.match .d { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; }
+.match .d small { display: block; font-family: var(--body); font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.match .opp { font-weight: 700; font-size: 16px; }
+.match .meta { font-size: 13px; color: var(--muted); }
+.match .who { font-size: 13px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.match .who b { font-weight: 600; }
+.match .score { display: flex; align-items: center; gap: 10px; justify-content: end; }
+.match .score .s { font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1; white-space: nowrap; }
+.yt { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--loss); margin-top: 8px; }
+.yt svg { width: 18px; height: 18px; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn.soc { display: inline-flex; align-items: center; gap: 8px; color: var(--band-fg); border-color: var(--band-line); }
+.btn.soc:hover { background: rgba(255,255,255,.06); }
+.soc svg { width: 18px; height: 18px; flex-shrink: 0; }
+.soc.fb svg { color: #1877f2; }
+.soc.yt-l svg { color: #ff0033; }
+.pcard .cap { position: absolute; right: -6px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--display); font-weight: 900; font-size: 17px; line-height: 1; background: var(--card-gold-a); color: var(--card-gold-ink); border: 2px solid var(--ink); }
+.record { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+.record div { background: var(--surface); padding: 12px 14px; }
+.record b { display: block; font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1; }
+.record span { font-size: 12px; color: var(--muted); }
+.record.fund { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.record.fund b { font-size: 28px; white-space: nowrap; }
+.wdl { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px; background: var(--surface-2); }
+.wdl i { display: block; }
+
+/* Player cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.pcard { --a: var(--card-blue-a); --b: var(--card-blue-b); --ink: var(--card-blue-ink);
+  position: relative; border: 0; padding: 14px 14px 12px; text-align: left; cursor: pointer; color: var(--ink);
+  background: linear-gradient(160deg, var(--a) 0%, var(--b) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); padding-bottom: 30px; transition: transform .15s ease; }
+.pcard:hover { transform: translateY(-3px); }
+.pcard.old { --a: var(--card-old-a); --b: var(--card-old-b); --ink: var(--card-old-ink); }
+.pcard .rt { font-family: var(--display); font-weight: 900; font-size: 40px; line-height: .85; }
+.pcard .pos { position: absolute; top: 14px; right: 14px; font-family: var(--display); font-weight: 800; font-size: 18px; }
+.pcard .mono { position: relative; width: 76px; height: 76px; margin: 6px auto 8px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.35); font-family: var(--display); font-weight: 900; font-size: 34px; }
+.pcard .nm { font-family: var(--display); font-weight: 800; font-size: 22px; text-align: center; text-transform: uppercase; line-height: 1; border-bottom: 1px solid currentColor; padding-bottom: 8px; margin-bottom: 8px; }
+.pcard.ph { --a: var(--card-red-a); --b: var(--card-red-b); --ink: #fff; }
+.pcard.ph .art { position: relative; margin: -14px -14px 8px; height: 172px; padding: 14px 14px 0; display: flex; flex-direction: column; overflow: hidden; }
+.pcard.ph .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.pcard.ph { background: var(--card-red-a); }
+.pcard.ph .art::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(to top, var(--card-red-a) 0%, rgba(139,18,25,.82) 30%, rgba(139,18,25,0) 100%); }
+.pcard.ph .art > :not(img) { position: relative; z-index: 1; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.pcard.ph .art .nm { margin: auto 0 0; padding-bottom: 8px; border-bottom: 1px solid currentColor; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.pcard.ph .art .pos { position: absolute; }
+.pcard.ph .art .cap { position: absolute; left: 14px; top: 52px; right: auto; bottom: auto; text-shadow: none; }
+.pcard .st { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.pcard .st b { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1; }
+.pcard .st span { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+
+/* Leaderboards */
+.board ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.board li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 4px; border-radius: 6px; }
+.board li button { all: unset; cursor: pointer; font-weight: 600; min-width: 0; }
+.board li button:hover { color: var(--accent); }
+.board li button:focus-visible { outline: 2px solid var(--accent); }
+.board .rk { font-family: var(--display); font-weight: 800; color: var(--muted); font-size: 16px; }
+.board li:first-child .rk { color: var(--gold); }
+.board li .rk.m { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; color: var(--medal-ink); }
+.board .rk.m1 { background: var(--medal-1); } .board .rk.m2 { background: var(--medal-2); } .board .rk.m3 { background: var(--medal-3); }
+.board li:has(.m1) .bar { background: var(--gold); }
+.board li:has(.m1) button { font-weight: 800; }
+.board .bar { height: 4px; border-radius: 2px; background: var(--accent); margin-top: 4px; }
+.board .v { font-family: var(--display); font-weight: 800; font-size: 22px; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t td { padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t td.r, table.t th.r { text-align: right; }
+table.t tr:last-child td { border-bottom: 0; }
+.pos-amt { color: var(--win); } .neg-amt { color: var(--loss); }
+
+/* Player modal */
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(4, 9, 20, .62); display: grid; place-items: start center; overflow-y: auto; padding: calc(24px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--bg); border-radius: 14px; width: min(860px, 100%); overflow: hidden; }
+.sheet .head { background: var(--band); color: var(--band-fg); padding: 20px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; position: relative; }
+.sheet .head .pcard { cursor: default; } .sheet .head .pcard:hover { transform: none; }
+.sheet .head h2 { font-family: var(--display); font-weight: 900; font-size: 48px; line-height: .9; text-transform: uppercase; }
+.sheet .close { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.1); border: 0; color: var(--band-fg); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 20px; }
+.opp-link { all: unset; cursor: pointer; font: inherit; color: inherit; border-bottom: 1px dashed currentColor; }
+.opp-link:hover { color: var(--accent); }
+.opp-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet .opp-link { border-bottom: 0; cursor: default; pointer-events: none; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--surface-2); }
+tr.click .opp-link { border-bottom: 0; font-weight: 600; }
+.h2h { max-height: 640px; overflow-y: auto; }
+.sheet .opp-head { grid-template-columns: 110px minmax(0, 1fr); }
+.crest { width: 110px; aspect-ratio: 34 / 40; display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 34px; color: var(--band-fg); background: var(--band-2); border: 2px solid var(--band-line); clip-path: polygon(50% 0, 100% 14%, 100% 55%, 50% 100%, 0 55%, 0 14%); padding-bottom: 10px; }
+.facts-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; margin: 0; align-items: center; }
+.facts-list dt { color: var(--muted); font-size: 13px; }
+.facts-list dd { margin: 0; }
+.sheet .body { padding: 20px; display: grid; gap: 18px; }
+.career { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--band-line); border-radius: 8px; overflow: hidden; margin-top: 14px; }
+.career div { background: var(--band-2); padding: 10px 12px; }
+.career b { display: block; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; }
+.career span { font-size: 11px; color: var(--band-muted); }
+.ybars { display: grid; gap: 8px; }
+.ybar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 13px; }
+.ybar .track { display: flex; height: 14px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.ybar .g { background: var(--accent); } .ybar .a { background: var(--gold); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* Rules */
+.rules h3 { font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; margin: 6px 0 10px; }
+.rules ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.rules .note { display: block; color: var(--muted); font-size: 13px; }
+.rules .sub { font-weight: 700; margin-top: 12px; list-style: none; margin-left: -18px; }
+.money { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--accent); }
+
+/* Join */
+.join { background: var(--band); color: var(--band-fg); border-radius: 14px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.join h2 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: .95; text-transform: uppercase; }
+.join p { color: var(--band-muted); }
+.join dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; margin: 0; }
+.join dt { color: var(--band-muted); font-size: 13px; }
+.join dd { margin: 0; font-weight: 600; }
+
+/* Lock */
+.lockbox { max-width: 420px; margin: 24px auto; text-align: center; display: grid; gap: 14px; }
+.lockbox form { display: flex; gap: 8px; }
+.lockbox input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.err { color: var(--loss); font-size: 13px; min-height: 1.2em; }
+
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.lockbox form.loginf { flex-direction: column; }
+.lockbox select { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.demo-note { border: 1px dashed var(--gold); background: var(--gold-soft); border-radius: 10px; padding: 10px 14px; font-size: 13px; margin: 0; text-align: left; }
+.linkish { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.btn.big { padding: 13px 20px; font-size: 16px; justify-content: center; }
+.btn.okb { background: var(--win); color: #fff; }
+.btn.nob { background: transparent; color: var(--loss); border: 1px solid var(--line); }
+.btn.on-band { color: var(--band-fg); border-color: var(--band-line); justify-content: center; }
+
+/* Account + bell */
+.acct { position: relative; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.iconbtn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--band-line); background: rgba(255,255,255,.05); color: var(--band-fg); display: grid; place-items: center; cursor: pointer; }
+.iconbtn svg { width: 19px; height: 19px; }
+.iconbtn .badge { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--loss); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--band); }
+.who-btn { display: flex; align-items: center; gap: 8px; border: 1px solid var(--band-line); background: rgba(255,255,255,.05); color: var(--band-fg); border-radius: 999px; padding: 3px 12px 3px 3px; cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.who-btn .av img, .pcard .mono img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.who-btn .av { overflow: hidden; width: 30px; height: 30px; border-radius: 50%; background: var(--card-gold-a); color: var(--card-gold-ink); display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 15px; }
+.login-btn { color: var(--band-fg); border: 1px solid var(--band-line); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.pop { position: absolute; top: calc(100% + 10px); right: 0; width: min(380px, calc(100vw - 32px)); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(4, 9, 20, .3); overflow: hidden; z-index: 12; }
+.pop header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.pop ul { list-style: none; margin: 0; padding: 0; max-height: min(440px, 62vh); overflow-y: auto; }
+.pop li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.pop li:last-child { border-bottom: 0; }
+.pop li:hover { background: var(--surface-2); }
+.pop li.new { background: var(--accent-soft); }
+.pop time { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.pop .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--surface-2); color: var(--muted); }
+.pop .ic.fund { background: var(--gold-soft); color: var(--gold); }
+.pop .ic.match { background: var(--pitch-soft); color: var(--pitch); }
+.pop .ic.pay { background: var(--accent-soft); color: var(--accent); }
+.pop .ic.ok { background: var(--pitch-soft); color: var(--win); }
+.pop .ic.no { background: var(--surface-2); color: var(--loss); }
+.pop .menu button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.pop .menu button:hover { background: var(--surface-2); }
+
+/* Personal fund */
+.ftabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin-bottom: -8px; }
+.ftabs button { all: unset; cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 15px; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.ftabs button[aria-selected="true"] { color: var(--fg); border-color: var(--accent); }
+.ftabs button:focus-visible { outline: 2px solid var(--accent); }
+.ftabs .cnt { background: var(--loss); color: #fff; font-size: 11px; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 5px; }
+.due { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: radial-gradient(120% 140% at 85% 0%, var(--band-2) 0%, var(--band) 60%); color: var(--band-fg); border-radius: 14px; overflow: hidden; }
+.due:not(:has(.r)) { grid-template-columns: minmax(0, 1fr); }
+.due .l { padding: 26px; display: grid; gap: 14px; align-content: start; }
+.due .amt { font-family: var(--display); font-weight: 900; font-size: clamp(54px, 10vw, 84px); line-height: .88; color: var(--card-gold-a); }
+.due .r { padding: 26px; display: grid; gap: 8px; justify-items: center; align-content: center; text-align: center; border-left: 1px solid var(--band-line); }
+.qr { width: 210px; max-width: 100%; aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 10px; object-fit: contain; margin-bottom: 6px; }
+.bank { display: grid; gap: 2px; justify-items: center; text-align: center; color: var(--band-muted); margin-bottom: 8px; }
+.bank b { color: var(--band-fg); letter-spacing: .04em; }
+.qr.ph { display: grid; place-items: center; background: transparent; border: 2px dashed var(--band-line); color: var(--band-muted); font-size: 13px; padding: 20px; }
+.memo { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; background: rgba(255,255,255,.08); border-radius: 6px; padding: 6px 10px; }
+.due .linkish { color: var(--card-gold-a); font-size: 13px; }
+.state { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; width: fit-content; }
+.state.none { background: rgba(255,255,255,.1); color: var(--band-fg); }
+.state.sent { background: #f6dc8d; color: #4a3305; }
+.state.ok { background: #c6ecd4; color: #0d4a26; }
+.state.no { background: #f8c9c9; color: #6e1414; }
+.lines { display: grid; }
+.lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lines > div:last-child { border-bottom: 0; }
+.lines .sumrow { font-weight: 800; border-top: 2px solid var(--fg); }
+.queue { list-style: none; margin: 0; padding: 0; display: grid; }
+.queue li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--line); }
+.queue li:first-child { border-top: 0; }
+.queue .qa { display: flex; gap: 8px; }
+
+@media (max-width: 860px) {
+  .due { grid-template-columns: minmax(0, 1fr); }
+  .due .r { border-left: 0; border-top: 1px solid var(--band-line); }
+  .hero .wrap, .join, .grid2, .grid2.split { grid-template-columns: minmax(0, 1fr); }
+  .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .record { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .top .wrap { flex-direction: column; align-items: stretch; gap: 8px; position: relative; }
+  .acct { position: absolute; top: 9px; right: max(16px, env(safe-area-inset-right, 0px)); }
+  .who-btn { padding-right: 3px; } .who-btn > span:last-child { display: none; }
+  .due .l, .due .r { padding: 20px; }
+  .brand b { font-size: 20px; }
+  .next { grid-template-columns: auto minmax(0, 1fr); }
+  .next .btn { grid-column: 1 / -1; justify-content: center; }
+  .match { grid-template-columns: 52px minmax(0, 1fr); }
+  .match .score { grid-column: 2; justify-content: start; }
+  .sheet .head { grid-template-columns: minmax(0, 1fr); }
+  .sheet .head .pcard { width: 150px; }
+  .crest { width: 64px; font-size: 22px; padding-bottom: 6px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pcard .mono { width: 60px; height: 60px; font-size: 28px; }
+  .join { padding: 20px; }
+  .record.fund { grid-template-columns: minmax(0, 1fr); }
+  .tabs a { padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#doi" aria-label="29K1FC – trang chủ">
+      <img src="img/logo.png" alt="" width="40" height="40">
+    </a>
+    <nav class="tabs" id="tabs">
+      <a href="#doi">Đội bóng</a>
+      <a href="#tran-dau">Trận đấu</a>
+      <a href="#cau-thu">Cầu thủ</a>
+      <a href="#bang-xep-hang">Xếp hạng</a>
+      <a href="#luat">Luật đội</a>
+      <a href="#quy">Quỹ đội<span class="lock">●</span></a>
+    </nav>
+    <div class="acct" id="acct"></div>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<div id="modal" class="modal" hidden></div>
+
+<script>
+/* ========= CẤU HÌNH — sửa ở đây ========= */
+const CONFIG = {
+  statsSheet: '1j_9mFvJNOQIjPOmpfLJB22bewTbo_xtEQnCK3yMEMOA',
+  captain: 'Kiên',                 // tài khoản đội trưởng: nhận báo chuyển tiền và xác nhận
+  // Link Apps Script của Sheet quỹ (tools/apps-script/Code.gs, Triển khai → Ứng dụng web, đuôi /exec).
+  // Có link: đăng nhập, báo chuyển tiền và xác nhận đi qua Sheet; "Đã nhận" bỏ dấu CTT trong Sổ quỹ.
+  api: 'https://script.google.com/macros/s/AKfycbywhx2xX2rI8af3CaWt3gJbQ3o2Jgo_JPjBB_kv3iPA3HA77CBy9wcCgYIFZ0XsrSv8/exec',
+  payQR: 'img/qr.jpg',             // ảnh mã QR nhận tiền (trong thư mục site/img)
+  bank: { name: 'VietinBank', account: '106870478850', holder: 'LE TRUNG KIEN' },   // tài khoản nhận tiền quỹ
+  // Tên viết tắt trong Sheet -> tên hiển thị
+  // Số áo theo tên hiển thị
+  // Vị trí chính: GK, CB, LB, RB, CM, ST… (xem POS_NAMES)
+  positions: { 'Hoàng': 'CM', 'Khải': 'CM', 'Tuấn Hưng': 'ST', 'Duy Anh': 'ST', 'Kiên': 'ST', 'Triết': 'LB', 'Dũng': 'CB', 'Việt Anh': 'LB', 'Bá Hưng': 'ST', 'Hiếu': 'CB', 'Vũ Anh': 'RB', 'Tú': 'GK', 'Cường': 'CB', 'A. Hiếu': 'RB', 'Cu Đức': 'RB' },
+  numbers: { 'Tuấn Hưng': 8, 'Khải': 1, 'Cu Đức': 6, 'Kiên': 29, 'Dũng': 13, 'Hiếu': 22, 'Triết': 7, 'Duy Anh': 10, 'Hoàng': 9, 'Tú': 18, 'Bá Hưng': 17, 'Việt Anh': 27, 'Vũ Anh': 16, 'Cường': 19 },
+  // Ảnh đại diện cầu thủ (trong thư mục site/img/players)
+  photos: { 'Kiên': 'img/players/kien.jpg', 'Hoàng': 'img/players/hoang.jpg', 'Dũng': 'img/players/dung.jpg', 'Duy Anh': 'img/players/duyanh.jpg', 'Triết': 'img/players/triet.jpg', 'Vũ Anh': 'img/players/vuanh.jpg', 'A. Hiếu': 'img/players/hieua.jpg', 'Khải': 'img/players/khai.jpg', 'Việt Anh': 'img/players/vietanh.jpg', 'Tuấn Hưng': 'img/players/tuanhung.jpg', 'Bá Hưng': 'img/players/bahung.jpg', 'Cu Đức': 'img/players/cuduc.jpg', 'Hiếu': 'img/players/hieu.jpg' },
+  // Ảnh dọc cho thẻ cầu thủ kiểu tràn viền nền đỏ
+  cardPhotos: { 'Kiên': 'img/players/kien-card.jpg', 'Hoàng': 'img/players/hoang-card.jpg', 'Dũng': 'img/players/dung-card.jpg', 'Duy Anh': 'img/players/duyanh-card.jpg', 'Triết': 'img/players/triet-card.jpg', 'Vũ Anh': 'img/players/vuanh-card.jpg', 'A. Hiếu': 'img/players/hieua-card.jpg', 'Khải': 'img/players/khai-card.jpg', 'Việt Anh': 'img/players/vietanh-card.jpg', 'Tuấn Hưng': 'img/players/tuanhung-card.jpg', 'Bá Hưng': 'img/players/bahung-card.jpg', 'Cu Đức': 'img/players/cuduc-card.jpg', 'Hiếu': 'img/players/hieu-card.jpg' },
+  aliases: { 'TH': 'Tuấn Hưng', 'DA': 'Duy Anh', 'VA': 'Việt Anh', 'BH': 'Bá Hưng' },
+  city: 'Hà Nội',
+  links: {
+    facebook: 'https://www.facebook.com/fb.29k1fc',
+    youtube: 'https://www.youtube.com/@29K1-FC-YeuBongda',
+  },
+};
+/* ======================================== */
+
+const SNAPSHOT = /*SNAPSHOT*/{"savedAt":"2026-12-02T20:45","stats":[{"name":"2026","grid":[[["25","#000000",""],["Giờ","#000000",""],["Ngày","#000000",""],["Đối","#000000",""],["Sân","#000000",""],["Kết Quả","#000000",""],["Kèo","#000000",""],["Tỷ Số","#000000",""],"",["Link Youtube\n(nếu có)","#000000",""],["Triết","#000000",""],"",["Kiên","#000000",""],"",["TH","#000000",""],"",["Hoàng","#000000",""],"",["DA","#000000",""],"",["Khải","#000000",""],"",["Dũng","#000000",""],"",["VA","#000000",""],"",["Hiếu","#000000",""],"",["Cu Đức","#000000",""],"",["A. Hiếu","#000000",""],"",["Vũ Anh","#000000",""],"",["Cường","#000000",""],"",["BH","#000000",""],"",["Chính","#000000",""],"","","","","",""],["","","","","","","","","","",["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],"","","","",""],["Tháng 1","18h00","04/01","FC Gì Nhỉ","Ven Đê 3 (S7)",["THUA","#f4cccc",""],"250 - 350","1","3",["📽️ FC Gì Nhỉ - 04/01/26","","https://youtu.be/OsyAWV0hh-k"],"","","1","","","","","",["X","#3c78d8",""],"","","","","1","","","","",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","CHÚ THÍCH","","",""],["",["18h00","#3498db",""],"11/01","FC Valencia","Ven Đê 4 (S5)",["THUA","#f4cccc",""],"250 - 350","4","8",["📽️ FC Velencia - 11/01/26","","https://youtu.be/lZ75TEFV8Bw"],"","1","1","",["X","#3c78d8",""],"","1","","","1",["X","#3c78d8",""],"","2","","","1",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","",["MVP","#ff9902",""],"","Đối hàng tuần",""],["",["18h00","#2fcc71",""],"18/01","FC Coffee","Ven Đê 3 (S5)",["HOÀ","#fff2cc",""],"300 - 300","5","5",["📽️ FC Coffee - 18/01/26","","https://youtu.be/-tbnWbr-NAo"],"2","","","1","","","","","2","",["","#ff9902",""],["3","#ff9902",""],["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","1","",["X","#9fc5e8",""],"","",["Đá đội đối thủ","#ff00ff",""],"","FC 89 Sài Đồng",""],["",["18h00","#2fcc71",""],"25/01","FC Hope1","Ven Đê 3",["HOÀ","#fff2cc",""],"300 - 300","2","2",["📽️ FC Hope1 - 25/01","","https://youtu.be/XfBbTsWu_Q4"],"","1","","","1","","","","","1","1","","","",["X","#3c78d8",""],"",["X","#4285f4",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","",["GK","#b6d7a8",""],"","FC Sensitive",""],["Tháng 2","18h00","01/02","FC CT2A","Chương Dương (S1)",["THUA","#f4cccc",""],"275 - 275","5","11",["📽️ FC CT2A - 01/02","","https://youtu.be/9lfN9kPwadU"],"","","","","1","1","2","","","","","1","1","2","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","",["X - Vắng mặt","#3c78d8",""],"","FC CT2A",""],["","18h00","08/02",["NGHỈ DO THỜI TIẾT","#d9d2e9",""],"","","","","","",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],["","#d9d3e9",""],["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#d9d3e9",""],"",["X","#9fc5e8",""],"","",["X - Nghỉ","#d9d2e9",""],"","FC Hope1",""],["","16h00","13/02","FC A9 Family","Ven Đê 3 (S5)",["THẮNG","#b7e1cd",""],"300 - 300","9","2","x","1","","2","","4","1","","3","1","2","","2",["X","#3c78d8",""],"","","1","","",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","",["X - Chưa vào đội","#9fc5e8",""],"","FC TL",""],["","18h00","22/02","89 Sài Đồng","Chương Dương (S1)",["THẮNG","#b7e1cd",""],"300 - 300","8","6",["📽️ FC 89SĐ - 22/02","","https://youtu.be/fXJMD_WvgQg"],"","","","",["X","#3c78d8",""],"","1","","2","","2","1",["1","#ff9902",""],["2","#ff9902",""],"1","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","FC Gì Nhỉ",""],["Tháng 3","18h00","01/03","FC O2","Ven Đê 3 (S4)",["HOÀ","#fff2cc",""],"300 - 300","6","6",["📽️ FC O2 - 01/03","","https://youtu.be/GeAxkrFJzcw"],"1","","1","","","2","","1","","","","","2","","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","2","",["X","#9fc5e8",""],"","","","","FC Thuổm",""],["","18h00","08/03","FC 12C+","Môi Trường (S4)",["THUA","#f4cccc",""],"200 - 300","2","6",["📽️ FC 12C+ - 08/03","","https://youtu.be/iwBQ4teBfzg"],"","","1","","","","1","1","","","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","FC Valencia",""],["","18h00","15/03","FC CT2A","Chương Dương (S3)",["THUA","#f4cccc",""],"300 - 300","5","7",["📽️ FC CT2A - 15/03","","https://youtu.be/n5GkTfypTMg"],"","","","",["X","#3c78d8",""],"","1","1","","1","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","3","",["X","#9fc5e8",""],"","","","","FC Hưng Nhỏ",""],["","18h00","22/03","FC Thuổm","Chương Dương (S4)",["THUA","#f4cccc",""],"350 - 250","2","3",["📽️ FC Thuổm - 22/03","","https://youtu.be/hqaowu83f30"],"1","","","",["X","#3c78d8",""],"","","1","","","1","1","","","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","FC CT21",""],["","18h00","29/03","FC Gì Nhỉ","Ven Đê 3 (S5)",["THUA","#f4cccc",""],"350 - 250","4","6",["📽️ FC Thuổm - 22/03","","https://youtu.be/hqaowu83f30"],"","","2","","","","1","","","","","1","","1","","","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","",""],["Tháng 4","17h30","05/04","FC TL","Ven Đê 3 (S1)",["THUA","#f4cccc",""],"350 - 250","2","6","x","","","","",["X","#3c78d8",""],"","","1","","1","1","",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","",""],["","18h00","12/04","CT2B","Ven Đê 3 (S4)",["THUA","#f4cccc",""],"350 - 250","4","5",["📽️ FC CT2B - 12/04","","https://www.youtube.com/watch?v=Jk2kOy59W8o"],"1","","","","1","","1","1","","","","2","","1","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","Chưa thử",""],["","18h00","19/04","FC Valencia","Ven Đê 4 (S5)",["THUA","#f4cccc",""],"350 - 250","4","6","x","","",["X","#3c78d8",""],"","","","1","1","1","","1","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","FC 88",""],["","18h00","26/04","FC 89 SĐ","Chương Dương",["THUA","#f4cccc",""],"300 - 300","1","2","x","","",["","#b7d7a8",""],["","#b7d7a8",""],"","","1","",["X","#3c78d8",""],"","","1","","",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","FC Healthy",""],["Tháng 5","18h00","03/05","FC 12C+","Môi Trường",["THUA","#f4cccc",""],"250 - 250","2","4","x","1","","","",["X","#3c78d8",""],"","","","","","","1","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","",""],["","18h00","10/05","FC Hope1","Ven Đê 3 (S4)",["THẮNG","#b7e1cd",""],"300 - 300","7","6","x","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["1","#ff9902",""],["1","#ff9902",""],"2","","1","1","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h30","17/05","FC CT2A","Chương Dương",["THUA","#f4cccc",""],"50 - 50","2","4","x","","","","",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"","","1","1","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","Đối oke nhưng chắc không còn đá được nữa",""],["","18h30","24/05","FC Alcohol","Ven Đê 3 (S4)",["THẮNG","#b7e1cd",""],"300 - 300","9","3","x","2","","2","1","2","",["1","#ff9902",""],["3","#ff9902",""],"1","3","1","1","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["","#b7d7a8",""],["","#b7d7a8",""],["X","#9fc5e8",""],"","","","","FC Coffee","Sân giờ đặt xa quá"],["","18h00","31/05","FC 89 SĐ","Chương Dương",["THUA","#f4cccc",""],"300 - 300","6","7","x","1","","1","","1","1","1","1","","1","","1","1","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","FC O2","Quản lý chán quá"],["Tháng 6","18h00","07/06","FC Thuổm","Chương Dương",["THUA","#f4cccc",""],"250 - 350","4","6","x","","","","","","","2","1","1","","1","2","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["","#b7d7a8",""],["","#b7d7a8",""],["X","#9fc5e8",""],"","","","","FC 12C Plus",""],["","18h00","14/06","FC Bạc Nhược","Ven Đê 3",["THUA","#f4cccc",""],"250 - 350","4","6","x","","","1","1",["X","#3c78d8",""],"","","1","","","1","","1","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","FC CT2B",""],["","18h00","21/06","FC Khá Nguy Hiểm","Ven Đê 3 (S10)",["THẮNG","#b7e1cd",""],"250 - 350","5","3","x","","","","",["X","#3c78d8",""],"","","","3","",["","#ff9902",""],["3","#ff9902",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","28/06","FC Valencia","Ven Đê 4 (S5)",["THUA","#f4cccc",""],"250 - 350","0","4","x","","","","","","","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["Tháng 7","18h00","05/07","FC Gì Nhỉ","Ven Đê 3 (S10)",["THẮNG","#b7e1cd",""],"250 - 350","4","2","x","","","","",["X","#3c78d8",""],"","1","",["2","#ff9902",""],["","#ff9902",""],"","2","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","1","1","","1",["X","#9fc5e8",""],"","","",["X","#9fc5e8",""],"","","","","",""],["","18h00","12/07","FC TL","Ven Đê 3 (S1)",["THẮNG","#b7e1cd",""],"350 - 250","9","5","x","","",["","#b6d7a8",""],["","#b6d7a8",""],["4","#ff9902",""],["1","#ff9902",""],"","3","1","3","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","19/07","FC 12C+","Môi Trường (S4)",["HOÀ","#fff2cc",""],"200 - 300","2","2","x","","",["","#b6d7a8",""],["","#b6d7a8",""],"1","1","","","","",["","#ff9902",""],["1","#ff9902",""],"","1","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","26/07","FC Sensitive","Ven Đê 3 (S7)",["THẮNG","#b7e1cd",""],"250 - 350","8","5",["📽️ FC Sensitive - 26/07","","https://www.youtube.com/watch?v=sniTD2XrF7U"],"1","",["3","#ff9902",""],["1","#ff9902",""],["X","#3c78d8",""],"","1","","","","1","3","1","","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1","","1",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["Tháng 8","18h00","02/08","FC Alcohol","Ven Đê 3 (S9)",["THẮNG","#b7e1cd",""],"300 - 300","4","3",["📽️ FC Alcohol - 02/08","","https://www.youtube.com/watch?v=95OWxwcp9s8"],"1","","","1","","1",["2","#ff9902",""],["","#ff9902",""],["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","1","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","09/08","FC 89 SĐ","Chương Dương",["THẮNG","#b7e1cd",""],"300 - 300","8","6",["📽️ FC 89SĐ - 09/08","","https://youtu.be/LKk37Xx-2ZE"],"","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"","2","2","1","",["3","#ff9902",""],["","#ff9902",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","16/08","FC Hope1","Ven Đê 3 (S8)",["THUA","#f4cccc",""],"300 - 300","5","6",["📽️ FC Hope1 - 17/08","","https://youtu.be/Ig4PtM2mlCk"],"1","","","","","","2","","","","1","","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1","","1",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","23/08",["NGHỈ DO THỜI TIẾT","#d9d2e9",""],"","","","","","",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],["","#d9d3e9",""],["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#d9d3e9",""],"",["X","#9fc5e8",""],"",["X","#d9d3e9",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","30/08","FC Sensitive","Ven Đê 2 (S2)",["THUA","#f4cccc",""],"250 - 350","4","7","x","","",["","#b7d7a8",""],["1","#b7d7a8",""],"","1","2","","","","","","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["Tháng 9","18h00","06/09","FC Valencia","Ven Đê 4",["THUA","#f4cccc",""],"250 - 350","2","3",["https://www.youtube.com/watch?v=7n8aT_MY3FU&t=5061s&pp=ygUQMjlrMSBmYyBWYWxlbmNpYQ%3D%3D","","https://www.youtube.com/watch?v=7n8aT_MY3FU&t=5061s&pp=ygUQMjlrMSBmYyBWYWxlbmNpYQ%3D%3D"],"","1","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","2","","","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h30","13/09","FC Khá Nguy Hiểm","Ven Đê 2 (S4)",["THUA","#f4cccc",""],"250 - 350","2","4",["https://www.youtube.com/watch?v=m1JyiZkRWlY","","https://www.youtube.com/watch?v=m1JyiZkRWlY"],"","","1","",["X","#3c78d8",""],"","1","","","","","","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h30","20/09","FC Hưng Nhỏ","Ven Đê 3 (S4)",["THẮNG","#b7e1cd",""],"250 - 350","13","7",["https://www.youtube.com/watch?v=2VdgvYdN-GI","","https://www.youtube.com/watch?v=2VdgvYdN-GI"],"3","1",["","#b6d7a8",""],["1","#b6d7a8",""],["X","#3c78d8",""],"","","1",["X","#3c78d8",""],"",["6","#ff9902",""],["2","#ff9902",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],"","1","1","0",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h30","27/09","FC CT2A","Chương Dương (S3)",["THUA","#f4cccc",""],"275 - 275","3","7",["https://youtu.be/iajw0yZDQsQ","","https://youtu.be/iajw0yZDQsQ"],"","","","",["X","#3c78d8",""],"","2","","","1","1","","","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","","1",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["Tháng 10","18h00","04/10","FC Thuổm","Chương Dương (S4)",["THUA","#f4cccc",""],"250 - 350","4","5",["https://www.youtube.com/watch?v=wx5eyaBxSws","","https://www.youtube.com/watch?v=wx5eyaBxSws"],"1","1","","",["X","#3c78d8",""],"","","1","3","","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"","","","","",""],["","18h00","11/10","FC Gì Nhỉ","Ven Đê 3 (S8)",["HOÀ","#fff2cc",""],"250 - 350","2","2",["https://youtu.be/r3E4dvsg634","","https://youtu.be/r3E4dvsg634"],"","",["X","#3c78d8",""],"","","1","","","1","","","",["","#ff9900",""],["","#ff9900",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","18/10","FC TL","Ven Đê 3 (S1)",["THẮNG","#b7e1cd",""],"250 - 350","6","1",["https://www.youtube.com/watch?v=MONG7ztnDKU","","https://www.youtube.com/watch?v=MONG7ztnDKU"],"","","","",["3","#ff9902",""],["1","#ff9902",""],"1","1","1","","","2",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","1","","","","","1",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["","18h00","25/10","FC CT21","Ven Đê 3 (S7)",["THUA","#f4cccc",""],"250 - 350","10","11",["https://youtu.be/ksBn7l6M0Ps","","https://youtu.be/ksBn7l6M0Ps"],"1","1","","","3","","","2","","","4","2",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","1","","1","2",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","","",""],["Tháng 11","18h00","01/11","FC Hope1","Ven Đê 3 (S7)",["THUA","#f4cccc",""],"300 - 300","3","4",["https://youtu.be/QKBiq3aeAkc","","https://youtu.be/QKBiq3aeAkc"],"","2",["","#b7d7a8",""],["","#b7d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","1","","1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","","",""],["","18h00","08/11","FC 89 SĐ","Chương Dương (S1)",["THẮNG","#b7e1cd",""],"300 - 300","4","2",["https://youtu.be/ci-z99liRxw","","https://youtu.be/ci-z99liRxw"],["X","#4285f4",""],"","","",["2","#ff9902",""],["","#ff9902",""],"","","","","","2","","","","",["X","#3c78d8",""],"","","","","","","","1","",["X","#3c78d8",""],"","1","","","","","",""],["","18h00","15/11","FC Valencia","Ven Đê 4 (S5)",["THUA","#f4cccc",""],"250 - 350","5","7",["https://youtu.be/0R1GV7BvUMU","","https://youtu.be/0R1GV7BvUMU"],"","1","1","",["X","#3c78d8",""],"","","1","3","","","1",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","1","1",["X","#3c78d8",""],"","","1","","","","",""],["","18h30","22/11","FC Sensitive","Chương Dương (S3)",["THẮNG","#b7e1cd",""],"250 - 350","6","3",["https://youtu.be/Qgx4G-GoXNE","","https://youtu.be/Qgx4G-GoXNE"],"","",["","#b6d7a8",""],["","#b6d7a8",""],"2","","","1",["X","#3c78d8",""],"",["2","#ff9902",""],["1","#ff9902",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","2","",["X","#3c78d8",""],"","","1","","","","",""],["","18h30","29/11","FC Hưng Nhỏ","Chương Dương (S1)",["THẮNG","#b7e1cd",""],"275 - 325","8","4",["https://youtu.be/bJlvTxixyvo","","https://youtu.be/bJlvTxixyvo"],"","1","2","","1","","3","1",["X","#3c78d8",""],"","2","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","","","",""],["Tháng 12",["18h00","#fce5cd",""],["06/12","#fce5cd",""],["FC Khá Nguy Hiểm","#fce5cd",""],["Ven Đê 2","#fce5cd",""],["","#fce5cd",""],["250 - 350","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],["","#fce5cd",""],"","","","",""],["","18h00","13/12","FC CT2A","Phú Viên?","","300 - 300","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["","18h00","20/12","FC Thuổm","FC Minh Khoa","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["","16h00","27/12","Dự kiến sân 11 ?","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["TỔNG KẾT","","",["","#2ecc71",""],"Đối chốt + mình đặt sân","","","","","G/A","19","11","19","7","26","11","33","30","25","14","33","40","14","12","3","3","0","0","0","0","2","4","3","5","6","5","6","0","1","2","","","","",""],["Số tuần hiện tại","48","",["","#3498db",""],"Đối chốt + đối đặt sân","","","","","Số trận","45","","42","","26","","45","","38","","44","","32","","20","","4","","13","","17","","21","","7","","15","","5","","","","","",""],["","","",["","#bdc3c7",""],"Đối dự kiến","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]]},{"name":"2025","grid":[[["Tháng","#000000",""],["Giờ","#000000",""],["Ngày","#000000",""],["Đối","#000000",""],["Sân","#000000",""],["Kết Quả","#000000",""],["Kèo","#000000",""],["Tỷ Số","#000000",""],"",["Link Youtube\n(nếu có)","#000000",""],["Triết","#000000",""],"",["Kiên","#000000",""],"",["TH","#000000",""],"",["Hiếu","#000000",""],"",["Hoàng","#000000",""],"",["BH","#000000",""],"",["DA","#000000",""],"",["Dương","#000000",""],"",["Khải","#000000",""],"",["A. Minh","#000000",""],"",["Dũng","#000000",""],"",["Minh bé","#000000",""],"",["Tú","#000000",""],"",["Cu Đức","#000000",""],"",["VA","#000000",""],"","","","",""],["","","","","","","","","","",["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],["G","#000000",""],["A","#000000",""],"","","",""],["Tháng 1","","05/01",["NGHỈ DO THIẾU NGƯỜI","#d9d2e9",""],"","","","","","",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#d9d2e9",""],"","","CHÚ THÍCH","",""],["","18h00","12/01","FC CT2A","Chương Dương",["THUA","#f4cccc",""],"275 - 275","4","7",["[JAN 12th, 2025] - FC CT2A","","https://www.youtube.com/watch?v=6qlWsw1LS_w&pp=ygUEMjlrMQ%3D%3D"],"","2",["","#b6d7a8",""],["","#b6d7a8",""],"","","","","","1",["X","#3c78d8",""],["X","#3c78d8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["","#9fc5e8",""],["","#9fc5e8",""],["X","#3c78d8",""],"","",["Vắng mặt","#3c78d8",""],"","Đối hàng tuần"],["","18h00","19/01","FC BEER","Ven Đê 1",["THUA","#f4cccc",""],"250 - 350","2","8","","","","2","","","","","","","",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"","",["MVP","#ff9902",""],"","FC 89 Sài Đồng"],["","","26/01",["NGHỈ TẾT ÂM","#d9d2e9",""],"","","","","","",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["","#d9d2e9",""],["","#d9d2e9",""],"",["Đá đội đối thủ","#ff00ff",""],"","FC O2"],["Tháng 2","18h00","02/02","FC 89 Sài Đồng","Chương Dương",["THẮNG","#b7e1cd",""],"300 - 300","3","2","","1","",["2","#b6d7a8",""],["","#b6d7a8",""],"","","","","","1",["X","#3c78d8",""],"","","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",["Black List","#999999",""],"","FC 12C Plus"],["","18h00","09/02","FC CT2A","Chương Dương",["THUA","#f4cccc",""],"50 - 50","2","7","","","","","","","","","1","","",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","1","","",["GK","#b6d7a8",""],"","FC CT2A"],["","18h00","16/02","A3 GT cũ","Chương Dương",["THUA","#f4cccc",""],"275 - 275","1","2","","","","1","","","1","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#3c78d8",""],"","",["Nghỉ","#d9d2e9",""],"","FC Coffee"],["","18h00","23/02","FC Xóm Lò","Minh Khoa",["THUA","#f4cccc",""],"250 - 350","0","5","","","",["","#b6d7a8",""],["","#b6d7a8",""],"","","","","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",["Chưa vào đội","#9fc5e8",""],"","FC TL"],["Tháng 3","18h00","02/03","FC O2","Ven Đê 3",["THUA","#f4cccc",""],"300 - 300","5","8","","","1","1","","1","1","","1","","2",["X","#3c78d8",""],"","3","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","","","FC CT2B"],["","18h00","09/03","FC Beer","Ven Đê 1",["THUA","#f4cccc",""],"250 - 350","4","7","","","2","2","1","2","","","1","","",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","16/03","FC 89 Sài Đồng","Chương Dương",["THUA","#f4cccc",""],"275 - 275","3","8","","","","","","","","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"2","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","23/03","FC CT2A","Chương Dương",["THUA","#f4cccc",""],"250 - 250","3","6","","","1","","","","","","","","1",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","Đối sau comeback"],["","18h30","30/03","FC Lụm","Chương Dương",["THUA","#f4cccc",""],"275 - 325","4","5","","","","2","","","","","","","",["","#b6d7a8",""],["1","#b6d7a8",""],"","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","FC Sensitive"],["Tháng 4","18h00","06/04","FC Xóm Lò","Minh Khoa",["THUA","#f4cccc",""],"275 - 275","5","7","","1","",["","#b6d7a8",""],["","#b6d7a8",""],"1","","","","1","1",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","FC Gì Nhỉ"],["","18h00","13/04","FC 79","Ven Đê 4",["THẮNG","#b7e1cd",""],"200 - 400","9","7","","1","",["","#b6d7a8",""],["1","#b6d7a8",""],["X","#3c78d8",""],"","","",["2","#ff9902",""],["3","#ff9902",""],["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","FC Hope1"],["","18h00","20/04","FC Beer","Ven Đê 1",["THUA","#f4cccc",""],"250 - 350","3","9","","","",["","#b6d7a8",""],["1","#b6d7a8",""],["X","#3c78d8",""],"","","","2","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","27/04","FC CT2A","La Thành",["THUA","#f4cccc",""],"300 - 300","5","8","","1","","1","",["X","#3c78d8",""],"","","","","2",["X","#3c78d8",""],["X","#3c78d8",""],"2","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["Tháng 5","18h30","04/05","FC Alcohol","Chương Dương",["THẮNG","#b7e1cd",""],"250 - 250","9","4","","1","","1","1",["X","#3c78d8",""],"","","",["1","#ff9902",""],["3","#ff9902",""],["","#b6d7a8",""],["","#b6d7a8",""],"2","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","11/05","FC 89 Sài Đồng","Chương Dương",["THUA","#f4cccc",""],"300 - 300","6","9","","","","2","1","1","1","","","","1",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","Chưa thử"],["","18h00","18/05","FC Xe Lửa","CK2",["THUA","#f4cccc",""],"275 - 275","4","9","","1","","2","","","","","","","4",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","FC 88"],["","18h00","25/05","FC Sensitive","Chương Dương",["THUA","#f4cccc",""],"250 - 350","2","6","","1","","","",["X","#3c78d8",""],"","","","","1",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"","1","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","","FC Healthy"],["Tháng 6","18h00","01/06","FC Beer","Ven Đê 1",["THUA","#f4cccc",""],"250 -250","1","4",["[JUNE 01st, 2025] - FC BEER - YouTube","","https://www.youtube.com/watch?v=Wo39Aa1VBgY&t=199s&pp=0gcJCc4JAYcqIYzv"],"","1",["X","#3c78d8",""],"","","","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"1","","","","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h30","08/06","FC 449","CK2",["THUA","#f4cccc",""],"250 - 300","2","3",["[Jun 08th, 2025] - FC 449 - YouTube","","https://www.youtube.com/watch?v=Hwd_GI9eyUc&t=3349s"],"","","1","1",["X","#3c78d8",""],"","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"1","","","","","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","","15/06",["NGHỈ DO THỜI TIẾT XẤU","#d9d2e9",""],"","","","","","",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","22/06","FC Sensitive","Chương Dương",["THUA","#f4cccc",""],"275 - 325","5","6","","","","","1","1","1",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","","","","1","","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","29/06","FC 89 Sài Đồng","Chương Dương",["THUA","#f4cccc",""],"300 - 300","3","8",["[Jun 22th, 2025] - FC 89 Sài Đồng - YouTube","","https://youtu.be/n4xvEpcdqsA"],"1","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","1","1",["","#b6d7a8",""],["","#b6d7a8",""],"","1","","","","1","","",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"",["X","#9fc5e8",""],"","","","",""],["Tháng 7","18h00","06/07","FC C12 Plus","Môi Trường",["THUA","#f4cccc",""],"250 - 300","5","6",["[Jul 06th, 2025] - FC C12 Plus - YouTube","","https://youtu.be/HWOWBEDJGjw"],"","","2","",["X","#3c78d8",""],"","","","1","1",["","#b6d7a8",""],["","#b6d7a8",""],"","1",["X","#3c78d8",""],"","","","","","","1","","","","","","",["X","#9fc5e8",""],"","","","",""],["","18h00","13/07","FC O2","Ven Đê 3",["THẮNG","#b7e1cd",""],"300 - 300","7","6",["[Jul 13th, 2025] - FC O2 - YouTube","","https://youtu.be/dOpKEdkYsfA"],"2","","1","",["X","#3c78d8",""],"","","1",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],["","#ff9902",""],["3","#ff9902",""],"","","1","","","","1","1",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","",""],["","","20/07",["NGHỈ DO THỜI TIẾT XẤU","#d9d2e9",""],"","","","","","",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#9fc5e8",""],"","","","",""],["","18h30","27/07","FC Alcohol","Chương Dương",["THẮNG","#b7e1cd",""],"300 - 300","7","5",["[Jul 27th, 2025] - FC Alcohol - YouTube","","https://youtu.be/ydck8Ix0Gss"],"","","1","1",["X","#3c78d8",""],"","","",["1","#ff9902",""],["2","#ff9902",""],["","#b6d7a8",""],["","#b6d7a8",""],"2","",["X","#3c78d8",""],"","","1","","1","","",["X","#3c78d8",""],"","2","","","",["X","#9fc5e8",""],"","","","",""],["Tháng 8","18h30","03/08","FC Sensitive","Chương Dương",["THUA","#f4cccc",""],"325 - 275","1","8",["FC Sensitive - Aug 03rd, 2025","","https://youtu.be/Q8eZ8tZU6-Q"],"","","","",["X","#3c78d8",""],"","","","","1",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"","1","","","","","","","","","","","",["X","#9fc5e8",""],"","","","",""],["","18h00","10/08","FC C12 Plus","Môi Trường",["THẮNG","#b7e1cd",""],"250 - 300","2","0",["[Aug 10th, 2025] - FC 12C+ - YouTube","","https://youtu.be/9_ANqiSp_P8"],"","","","1",["X","#3c78d8",""],"","","","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","2","",["X","#3c78d8",""],"",["","#ff9902",""],["","#b6d7a8",""],"","",["X","#9fc5e8",""],"","","","",""],["","18h00","17/08","FC 89 Sài Đồng","Chương Dương",["THUA","#f4cccc",""],"300 - 300","2","7",["[Aug 17th, 2025] - FC 89 Sài Đồng","","https://youtu.be/40bSXCMJRMw"],"","","","1",["X","#3c78d8",""],"","","","1","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1","","","1","",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#9fc5e8",""],"","","","",""],["","18h00","24/08","FC Gì Nhỉ","Chương Dương",["THUA","#f4cccc",""],"250 - 350","4","7","","","","","",["X","#3c78d8",""],"","","","","",["X","#3c78d8",""],"","3","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","1",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","31/08","FC O2","Ven Đê 3",["HOÀ","#fff2cc",""],"300 - 300","9","9",["[Aug 31st, 2025] - FC O2","","https://www.youtube.com/watch?v=luXzdAzbiec"],"","1","3","1","","2","","","","1","","","","1",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"",["3","#ff9902",""],["","#ff9902",""],"1","",["","#b6d7a8",""],["1","#b6d7a8",""],"","",["X","#9fc5e8",""],"","","","",""],["Tháng 9","18h00","07/09","FC Hope1","Chương Dương",["THUA","#f4cccc",""],"300 - 300","1","3",["[Sep 07th, 2025] - FC HOPE1","","https://youtu.be/KLNcUu74J4k"],"","","1","","","","","","","","","","","",["X","#3c78d8",""],"","","1","","","","",["X","#3c78d8",""],"",["","#b7d7a8",""],["","#b7d7a8",""],"","",["X","#9fc5e8",""],"","","","",""],["","18h00","14/09","FC 449","CK2",["THẮNG","#b7e1cd",""],"350 - 250","3","2",["[Sep 14th, 2025] - FC 449 - YouTube","","https://youtu.be/0hh0njg8eNk"],"","2",["X","#3c78d8",""],"","","","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["X","#3c78d8",""],"","1","1",["X","#3c78d8",""],"",["1","#ff9902",""],["","#ff9902",""],"","","","",["X","#3c78d8",""],"",["X","#9fc5e8",""],"","","","",""],["","18h00","21/09","FC 12C+","Môi Trường",["THUA","#f4cccc",""],"250 - 300","6","7",["[Sep 21st, 2025] - FC 12C+","","https://youtu.be/NmG-9yi9spA"],"","","","2","1","","","","","1",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"","2","1",["X","#3c78d8",""],"","","1","3","",["X","#3c78d8",""],"","","",["X","#9fc5e8",""],"","","","",""],["","","28/09",["NGHỈ DO THỜI TIẾT XẤU","#d9d2e9",""],"","","","","","",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#d9d2e9",""],"",["X","#9fc5e8",""],"","","","",""],["Tháng 10","18h00","05/10","CT2A","Chương Dương (S4)",["THẮNG","#b7e1cd",""],"275 - 275","9","2",["[Oct 05th, 2025] - FC CT2A","","https://www.youtube.com/watch?v=of1Jl8s_vxY"],"1","",["X","#3c78d8",""],"",["4","#ff9902",""],["2","#ff9902",""],"","","","",["X","#3c78d8",""],"","","2","","","3","","","","1","1","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","",""],["","18h00","12/10","FC Alcohol","Ven Đê 3 (S4)",["THẮNG","#b7e1cd",""],"300 - 300","7","3",["[Oct 12th, 2025] - FC Alcohol - YouTube","","https://youtu.be/W8P2fitfAj8"],"1","","3","","2","","","","","",["X","#3c78d8",""],"","","1",["X","#3c78d8",""],"",["","#ff9902",""],["5","#ff9902",""],"1","1","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#ff00ff",""],"","","","",""],["","18h00","19/10","FC O2","Ven Đê 3 (S3)",["THUA","#f4cccc",""],"300 - 300","8","9",["[Oct 19th, 2025] FC O2 - YouTube","","https://youtu.be/1wJk3lZ6zK4"],"1","","1","","","","","","2","1","","","","","","","3","2","","1","1","","","",["","#b6d7a8",""],["1","#b6d7a8",""],"","","","1","","","",""],["","16h00","26/10","FC Xe Lửa","CK2 (S11)",["THUA","#f4cccc",""],"850 - 850","3","7","","","","","","","","","","1","","","","","","","","1","","","","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"","","","","","","",""],["Tháng 11","18h00","02/11","CT2B","Ven Đê 3 (S4)",["THUA","#f4cccc",""],"300 - 300","4","9",["📽️ CT2B - 02/11/25","","https://www.youtube.com/watch?v=mpFDXw7EIqo&feature=youtu.be"],"","","","","2","","","","","1","1","","","",["X","#3c78d8",""],"","","","","","1","1",["X","#3c78d8",""],"",["","#b7d7a8",""],["","#b7d7a8",""],["X","#3c78d8",""],"",["X","#3c78d8",""],"","","","",""],["","18h00","09/11","CT2A","Chương Dương (S1)",["THUA","#f4cccc",""],"275 - 275","2","5","","","","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"","1","1",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"","","1","","","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"","","","",""],["","18h00","16/11","FC TL","Ven Đê 3 (S1)",["THUA","#f4cccc",""],"250 - 350","2","3",["📽️ FC TL - 16/11/25","","https://youtu.be/HTIpJWgxAII"],"","","","","1","1","","","","","","","","",["X","#3c78d8",""],"","1","","","","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"","","","",""],["","18h00","23/11","FC 89 Sài Đồng","Chương Dương (S1)",["THUA","#f4cccc",""],"300 - 300","4","6",["📽️ 89 SĐ - 23/11/25","","https://youtu.be/qG5BS1uC2P4"],"","",["X","#3c78d8",""],"","","","","","","1","","","","",["X","#3c78d8",""],"","3","1","","","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],"","","","","","","",""],["","18h00","30/11","FC 12C+","Môi Trường (S4)",["THẮNG","#b7e1cd",""],"250 - 300","8","7",["📽️ FC 12C+ - 30/11/25","","https://youtu.be/SBa8vrtlHRA"],"1","","","",["X","#3c78d8",""],"","","","3","","1","1","","",["X","#3c78d8",""],"","","1","1","",["2","#ff9902",""],["2","#ff9902",""],"","",["","#b6d7a8",""],["","#b6d7a8",""],"","",["X","#3c78d8",""],"","","","",""],["Tháng 12","18h00","07/12","FC Coffee","Chương Dương (S1)",["THẮNG","#b7e1cd",""],"275 - 325","3","2",["📽️ FC Coffee - 07/12/25","","https://youtu.be/VkBQgWVj5P4"],"2","1","1","",["X","#3c78d8",""],"","","","","","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["X","#3c78d8",""],"",["","#ff9902",""],["","#b7d7a8",""],"","","","","","","",""],["","18h00","14/12","CT2A","Ven Đê 1 (S4 - Trong cùng)",["HOÀ","#fff2cc",""],"300 - 300","3","3",["📽️ FC CT2A - 14/12/2025","","https://youtu.be/5nrlYFspPdE"],"","1","","","1","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["","#ff9902",""],["1","#ff9902",""],["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"","1","","","","",""],["","17h30","21/12","FC TL","Ven Đê 3 (S1)",["THUA","#f4cccc",""],"250 - 350","6","7",["📽️ FC TL - 21/12/2025","","https://youtu.be/FLwo1rROebM"],"","","1","","2","","","","1","1","","","1","","","","","2",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"",["","#b6d7a8",""],["","#b6d7a8",""],["X","#3c78d8",""],"","","1","","","",""],["","16h00","28/12","FC Xe Lửa","CK2 (S11)",["THUA","#f4cccc",""],"850 - 850","1","5","","","","","","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","","",["X","#3c78d8",""],"","1","",["X","#3c78d8",""],"","","","","",["","#b6d7a8",""],["","#b6d7a8",""],"","","","1","","","",""],["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["TỔNG KẾT","","",["","#2ecc71",""],"Đối chốt + mình đặt sân","","","","","G/A","16","12","31","13","19","9","0","4","18","32","2","2","20","7","0","0","20","21","2","4","12","7","5","0","3","3","0","0","2","3","","","",""],["Số tuần hiện tại","52","",["","#3498db",""],"Đối chốt + đối đặt sân","","","","","Số trận","47","","42","","30","","43","","46","","28","","37","","10","","31","","26","","23","","13","","22","","18","","12","","","","",""],["","","",["","#bdc3c7",""],"Đối dự kiến","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]]},{"name":"2024","grid":[["","TỔNG KẾT","","",["29/12","#d0e0e3",""],"",["22/12","#cfe2f3",""],"",["15/12","#ead1dc",""],"",["08/12","#fff2cc",""],"",["01/12","#d0e0e3",""],"",["24/11","#cfe2f3",""],"",["17/11","#ead1dc",""],"",["10/11","#fff2cc",""],"",["03/11","#d0e0e3",""],"",["27/10","#8e7cc3",""],"",["20/10","#8e7cc3",""],"",["13/10","#d9d2e9",""],"",["06/10","#fff2cc",""],"",["29/09","#c9daf8",""],"",["22/09","#d9d2e9",""],"",["15/09","#d0e0e3",""],"",["25/08","#fce5cd",""],"",["18/08","#d9d2e9",""],"",["11/08","#cfe2f3",""],"",["04/08","#fce5cd",""],"",["28/07","#d0e0e3",""],"",["21/07","#d9ead3",""],"",["07/07","#fce5cd",""],"",["30/06","#d9d2e9",""],"",["23/06","#c9daf8",""],"",["16/06","#d9ead3",""],"",["09/06","#fff2cc",""],"",["02/06","#fce5cd",""],"",["26/05","#d9ead3",""],"",["19/05","#fff2cc",""],"",["05/05","#fce5cd",""],"",["28/04","#c9daf8",""],"",["21/04","#d9ead3",""],"",["14/04","#fff2cc",""],"",["07/04","#fce5cd",""],"",["31/03","#cfe2f3",""],"",["27/03","#d0e0e3",""],"",["24/03","#cfe2f3",""],"",["17/03","#cfe2f3",""],"",["13/03","#cfe2f3",""],"",["10/03","#d9d2e9",""],"",["03/03","#fff2cc",""],"",["25/02","#9fc5e8",""],"",["18/02","#f9cb9c",""],"",["07/02","#ffe599",""],"",["04/02","#b6d7a8",""],"",["28/01","#a2c4c9",""],"",["21/01","#a4c2f4",""],"",["14/01","#9fc5e8",""],"",["07/01","#b4a7d6",""],""],["","ST","G","A",["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#ead1dc",""],["A","#ead1dc",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#ead1dc",""],["A","#ead1dc",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#8e7cc3",""],["A","#8e7cc3",""],["G","#8e7cc3",""],["A","#8e7cc3",""],["G","#d9d2e9",""],["A","#d9d2e9",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#c9daf8",""],["A","#c9daf8",""],["G","#d9d2e9",""],["A","#d9d2e9",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#d9d2e9",""],["A","#d9d2e9",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#d9ead3",""],["A","#d9ead3",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#d9d2e9",""],["A","#d9d2e9",""],["G","#c9daf8",""],["A","#c9daf8",""],["G","#d9ead3",""],["A","#d9ead3",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#d9ead3",""],["A","#d9ead3",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#c9daf8",""],["A","#c9daf8",""],["G","#d9ead3",""],["A","#d9ead3",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#fce5cd",""],["A","#fce5cd",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#d9d2e9",""],["A","#d9d2e9",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#9fc5e8",""],["A","#9fc5e8",""],["G","#f9cb9c",""],["A","#f9cb9c",""],["G","#ffe599",""],["A","#ffe599",""],["G","#b6d7a8",""],["A","#b6d7a8",""],["G","#a2c4c9",""],["A","#a2c4c9",""],["G","#a4c2f4",""],["A","#a4c2f4",""],["G","#9fc5e8",""],["A","#9fc5e8",""],["G","#b4a7d6",""],["A","#b4a7d6",""]],["Triết","42","3","9",["","#d0e0e3",""],["","#d0e0e3",""],["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["1","#d0e0e3",""],["2","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["1","#d9d2e9",""],["","#d9d2e9",""],["","#fff2cc",""],["1","#fff2cc",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["","#fce5cd",""],["1","#d9d2e9",""],["","#d9d2e9",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["2","#fce5cd",""],["","#d0e0e3",""],["1","#d0e0e3",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#c9daf8",""],["1","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["1","#fce5cd",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["","#9fc5e8",""],["","#9fc5e8",""],["","#f9cb9c",""],["1","#f9cb9c",""],["X","#e6b8af",""],"",["","#b6d7a8",""],["","#b6d7a8",""],["","#a2c4c9",""],["","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Kiên","45","20","8",["","#d0e0e3",""],["","#d0e0e3",""],["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["","#ead1dc",""],["1","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["1","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["1","#fff2cc",""],["","#fff2cc",""],["1","#d0e0e3",""],["1","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#d9d2e9",""],["","#d9d2e9",""],["2","#fff2cc",""],["","#fff2cc",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["1","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["1","#cfe2f3",""],["","#cfe2f3",""],["1","#fce5cd",""],["","#fce5cd",""],["1","#d0e0e3",""],["","#d0e0e3",""],["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["1","#c9daf8",""],["1","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["1","#fff2cc",""],["","#fff2cc",""],["2","#ff9900",""],["","#ff9900",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["2","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["1","#d9ead3",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#fce5cd",""],["1","#fce5cd",""],["2","#9fc5e8",""],["","#9fc5e8",""],["2","#ff9900",""],["1","#ff9900",""],["X","#e6b8af",""],"",["1","#b6d7a8",""],["","#b6d7a8",""],["1","#a2c4c9",""],["1","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Hiếu","46","","5",["","#d0e0e3",""],["","#d0e0e3",""],["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["1","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#fff2cc",""],["","#fff2cc",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#d0e0e3",""],["1","#d0e0e3",""],["","#ff00ff",""],["","#ff00ff",""],["","#fff2cc",""],["","#fff2cc",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#fce5cd",""],["1","#fce5cd",""],["","#9fc5e8",""],["","#9fc5e8",""],["","#f9cb9c",""],["","#f9cb9c",""],["","#ffe599",""],["","#ffe599",""],["","#b6d7a8",""],["","#b6d7a8",""],["","#a2c4c9",""],["1","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["1","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Tuấn Hưng","42","23","19",["","#d0e0e3",""],["1","#d0e0e3",""],["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["1","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["2","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["1","#fff2cc",""],["1","#fff2cc",""],["2","#d0e0e3",""],["","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#cfe2f3",""],["","#cfe2f3",""],["2","#fce5cd",""],["","#fce5cd",""],["","#d0e0e3",""],["1","#d0e0e3",""],["1","#ff9902",""],["1","#ff9902",""],["","#fff2cc",""],["","#fff2cc",""],["1","#d9d2e9",""],["","#d9d2e9",""],["","#c9daf8",""],["","#c9daf8",""],["1","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["1","#d9ead3",""],["2","#ff9900",""],["1","#ff9900",""],["","#fce5cd",""],["","#fce5cd",""],["1","#ff9902",""],["1","#ff9902",""],["1","#ff9902",""],["2","#ff9902",""],["2","#ff9900",""],["1","#ff9900",""],["1","#fce5cd",""],["1","#fce5cd",""],["","#ff9900",""],["1","#ff9900",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["1","#cfe2f3",""],["1","#ff9900",""],["","#ff9900",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["1","#fce5cd",""],["","#fce5cd",""],["1","#9fc5e8",""],["1","#9fc5e8",""],["","#f9cb9c",""],["1","#f9cb9c",""],["1","#ffe599",""],["","#ffe599",""],["1","#ff9900",""],["3","#ff9900",""],["","#a2c4c9",""],["","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["1","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Hoàng","38","16","9",["","#d0e0e3",""],["1","#d0e0e3",""],["1","#bdd6f2",""],["","#bdd6f2",""],["1","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["1","#ead1dc",""],["1","#ead1dc",""],["1","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["2","#d9d2e9",""],["1","#d9d2e9",""],["1","#fff2cc",""],["","#fff2cc",""],["1","#c9daf8",""],["","#c9daf8",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["1","#cfe2f3",""],["1","#cfe2f3",""],["","#fce5cd",""],["1","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#c9daf8",""],["","#c9daf8",""],["X","#e6b8af",""],"",["1","#fff2cc",""],["","#fff2cc",""],["1","#fce5cd",""],["1","#fce5cd",""],["","#d9ead3",""],["1","#d9ead3",""],["1","#fff2cc",""],["","#fff2cc",""],["1","#ff9902",""],["","#ff9902",""],["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["1","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#ff9900",""],["","#ff9900",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#ff9900",""],["1","#ff9900",""],["","#9fc5e8",""],["1","#9fc5e8",""],["X","#e6b8af",""],"",["","#ffe599",""],["","#ffe599",""],["X","#e6b8af",""],"",["1","#a2c4c9",""],["","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["1","#9fc5e8",""],["","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Bá Hưng","27","2","1",["X","#e6b8af",""],"",["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["1","#ff9902",""],["","#ff9902",""],["X","#e6b8af",""],"",["","#ff9902",""],["","#ff9902",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["1","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["1","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#ffe599",""],["","#ffe599",""],["X","#e6b8af",""],"",["","#a2c4c9",""],["","#a2c4c9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Trố","27","2","6",["","#d0e0e3",""],["","#d0e0e3",""],["","#bdd6f2",""],["","#bdd6f2",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d0e0e3",""],["","#d0e0e3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#d9d2e9",""],["1","#d9d2e9",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["","#fce5cd",""],["1","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["1","#fce5cd",""],["","#fce5cd",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#d9ead3",""],["2","#d9ead3",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["","#fce5cd",""],["1","#fce5cd",""],["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["1","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#f9cb9c",""],["1","#f9cb9c",""],["","#ffe599",""],["","#ffe599",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Thịnh","10","1","1",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#ead1dc",""],["","#ead1dc",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#d9d2e9",""],["","#d9d2e9",""],["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#d0e0e3",""],["","#d0e0e3",""],["","#ff00ff",""],["","#ff00ff",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["1","#d9ead3",""],["X","#e6b8af",""],"","","","","","","","","","","","","","","","","","",""],["Dương","8","","1",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#ead1dc",""],["","#ead1dc",""],["X","#e6b8af",""],"",["","#d0e0e3",""],["","#d0e0e3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["1","#fce5cd",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],""],["Khải","9","8","7",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["2","#ff9900",""],["1","#ff9900",""],["1","#f9cb9c",""],["","#f9cb9c",""],["","#ff9900",""],["1","#ff9900",""],["2","#b6d7a8",""],["1","#b6d7a8",""],["1","#a2c4c9",""],["1","#a2c4c9",""],["","#a4c2f4",""],["2","#a4c2f4",""],["2","#ff9900",""],["1","#ff9900",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Duy Anh","30","25","9",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["1","#c9daf8",""],["1","#c9daf8",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#fce5cd",""],["2","#fce5cd",""],["","#d9d2e9",""],["1","#d9d2e9",""],["1","#cfe2f3",""],["","#cfe2f3",""],["2","#fce5cd",""],["1","#fce5cd",""],["1","#d0e0e3",""],["","#d0e0e3",""],["X","#e6b8af",""],"",["1","#fff2cc",""],["2","#fff2cc",""],["X","#e6b8af",""],"",["2","#ff9902",""],["1","#ff9902",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["2","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["1","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["2","#d9ead3",""],["1","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["1","#fce5cd",""],["","#fce5cd",""],["1","#d9d2e9",""],["","#d9d2e9",""],["","#d0e0e3",""],["","#d0e0e3",""],["1","#cfe2f3",""],["","#cfe2f3",""],["1","#fce5cd",""],["","#fce5cd",""],["3","#ff9900",""],["","#ff9900",""],["","#d9d2e9",""],["","#d9d2e9",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["1","#f9cb9c",""],["","#f9cb9c",""],["2","#ffe599",""],["","#ffe599",""],["X","#e6b8af",""],"",["","#a2c4c9",""],["","#a2c4c9",""],["2","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Việt Anh","22","9","14",["X","#e6b8af",""],"",["","#bdd6f2",""],["","#bdd6f2",""],["","#ead1dc",""],["1","#ead1dc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#cfe2f3",""],["1","#cfe2f3",""],["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["1","#d0e0e3",""],["","#d0e0e3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["3","#ff9902",""],["","#ff9902",""],["","#d9d2e9",""],["1","#d9d2e9",""],["X","#e6b8af",""],"",["2","#ff9902",""],["6","#ff9902",""],["X","#e6b8af",""],"",["","#d9ead3",""],["1","#d9ead3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["2","#fff2cc",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9ead3",""],["","#d9ead3",""],["","#d9d2e9",""],["","#d9d2e9",""],["1","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#b6d7a8",""],["","#b6d7a8",""],["","#a2c4c9",""],["","#a2c4c9",""],["1","#a4c2f4",""],["1","#a4c2f4",""],["1","#9fc5e8",""],["1","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Minh nú","","","","","","","","","","","","","","","","","",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#c9daf8",""],["","#c9daf8",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["","#c9daf8",""],["1","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["2","#d0e0e3",""],["","#d0e0e3",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#d9d2e9",""],["","#d9d2e9",""],["","#fce5cd",""],["","#fce5cd",""],["","#9fc5e8",""],["1","#9fc5e8",""],["X","#e6b8af",""],"",["","#ffe599",""],["","#ffe599",""],["","#b6d7a8",""],["","#b6d7a8",""],["","#a2c4c9",""],["","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["1","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Nam","","","","","","","","","","","","","","","","","",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#c9daf8",""],["","#c9daf8",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["3","#fce5cd",""],["","#fce5cd",""],["2","#ff9902",""],["1","#ff9902",""],["2","#d9ead3",""],["","#d9ead3",""],["2","#ff9902",""],["","#ff9902",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#ff9902",""],["","#ff9902",""],["X","#e6b8af",""],"",["1","#ff9902",""],["","#ff9902",""],["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["1","#fff2cc",""],["","#fff2cc",""],["2","#ff9900",""],["","#ff9900",""],"","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["Huy","","","","","","","","","","","","","","","","","",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["X","#e6b8af",""],"",["1","#d9d2e9",""],["1","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#c9daf8",""],["","#c9daf8",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d0e0e3",""],["","#d0e0e3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d9ead3",""],["","#d9ead3",""],["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#ffe599",""],["","#ffe599",""],["","#b6d7a8",""],["1","#b6d7a8",""],["","#a2c4c9",""],["","#a2c4c9",""],["","#a4c2f4",""],["","#a4c2f4",""],["","#9fc5e8",""],["","#9fc5e8",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Quý","","","","","","","","","","","","","","","","","",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#fce5cd",""],["","#fce5cd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#a4c2f4",""],["","#a4c2f4",""],["1","#9fc5e8",""],["","#9fc5e8",""],["X","#e6b8af",""],""],["Bỉm","","","","","","","","","","","","","","","","","",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#8e7cc3",""],["","#8e7cc3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#c9daf8",""],["","#c9daf8",""],["","#d9ead3",""],["","#d9ead3",""],["","#fff2cc",""],["","#fff2cc",""],["","#fce5cd",""],["","#fce5cd",""],["","#d9d2e9",""],["","#d9d2e9",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#f9cb9c",""],["","#f9cb9c",""],["","#ffe599",""],["","#ffe599",""],["","#b6d7a8",""],["","#b6d7a8",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#9fc5e8",""],["","#9fc5e8",""],["X","#e6b8af",""],""],["Kết quả trận đấu","","","",["Hoà","#f1c232",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["NGHỈ","#8e7cc3",""],"",["NGHỈ","#8e7cc3",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["NGHỈ","#8e7cc3",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["NỘI BỘ","#ead1dc",""],"",["Thua","#e06666",""],"",["Thắng","#93c47d",""],"",["Thua","#e06666",""],"",["Hoà","#f1c232",""],"",["Thua","#e06666",""],"",["Hoà","#f1c232",""],"",["Hoà","#f1c232",""],"",["Thắng","#93c47d",""],"",["NỘI BỘ","#ead1dc",""],""],["","","","",["3","#d0e0e3",""],["3","#d0e0e3",""],"1","10","2","4",["1","#fff2cc",""],["0","#fff2cc",""],"2","8","3","10","6","8","4","5","6","10","","","","","4","8","5","6","4","8","","","2","6","4","6","3","9","5","14","11","8","5","8","6","3","5","7","5","10","3","7","3","4","3","8","3","8","3","4","","","2","3","3","7","5","7","4","5","6","5","1","6","4","6","1","4","3","9","5","4","","","4","6","6","2","6","8","4","4","5","7","3","3","4","4","5","1","",""],["Đối","","","","FC O2","","FC BĐS789","","89 SĐ","",["Galaticos","#999999",""],"","Xóm Lò","","BEER","","FC O2","","89 SĐ","","FC26+","","","","","","FC CT2A","","BEER","","TCNH","","","","C12+","","Xóm Lò","","89 SĐ","","Kickoff","","FC O2","","FC CT2A","","A3 GT cũ","","","","","","","","","","","","FC CT2A","","","","","","","","","","","","","","","","FC CT2A","","","","","","","","","","","","","","","","","","","","FC CT2A","","","","","","","","",""],["Sân","","","","Ven Đê 3","","Chương Dương","","Chương Dương","",["La Thành","#999999",""],"","Minh Khoa","","Ven Đê 1","","Ven Đê 3","","Chương Dương","","Chương Dương","","","","","","Chương Dương","","Ven Đê 1","","Chương Dương","","","","MT","","Minh Khoa","","Chương Dương","","Chương Dương","","Chương Dương","","Chương Dương","","","","","","","","","","","","","","Chương Dương","","","","","","","","","","","","","","","","Chương Dương","","","","","","","","","","","","","","","","","","","","Chương Dương","","","","","","","","",""],["Áo Đối","","","","","","","","","",["Cam","#999999",""],"","Xanh lá","","Tím hồng","","Xanh biển","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],["CHÚ THÍCH","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],[["Vắng mặt","#e6b8af",""],"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],[["MVP","#ff9902",""],"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],[["Đá đội đối thủ","#ff00ff",""],"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""],[["Black List","#999999",""],"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]]},{"name":"2023","grid":[["",["24/12","#d5a6bd",""],"",["17/12","#fff2cc",""],"",["10/12","#d0e0e3",""],"",["03/12","#c9daf8",""],"",["26/11","#cfe2f3",""],"",["19/11","#ead1dc",""],"",["12/11","#b4a7d6",""],""],["",["G","#d5a6bd",""],["A","#d5a6bd",""],["G","#fff2cc",""],["A","#fff2cc",""],["G","#d0e0e3",""],["A","#d0e0e3",""],["G","#c9daf8",""],["A","#c9daf8",""],["G","#cfe2f3",""],["A","#cfe2f3",""],["G","#ead1dc",""],["A","#ead1dc",""],["G","#b4a7d6",""],["A","#b4a7d6",""]],["Triết",["","#d5a6bd",""],["","#d5a6bd",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Kiên",["","#d5a6bd",""],["","#d5a6bd",""],["1","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["2","#ead1dc",""],["","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Hiếu",["","#d5a6bd",""],["","#d5a6bd",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Tuấn Hưng",["1","#d5a6bd",""],["","#d5a6bd",""],["","#fff2cc",""],["","#fff2cc",""],["1","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Bá Hưng",["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["X","#e6b8af",""],""],["Hoàng",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#d0e0e3",""],["1","#d0e0e3",""],["1","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["1","#ead1dc",""],["1","#ead1dc",""],["X","#e6b8af",""],""],["Trố",["X","#e6b8af",""],"",["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["X","#e6b8af",""],""],["Việt Anh",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Minh nú",["","#d5a6bd",""],["","#d5a6bd",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Duy Anh",["1","#d5a6bd",""],["","#d5a6bd",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["1","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["1","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Khải",["","#d5a6bd",""],["1","#d5a6bd",""],["1","#fff2cc",""],["1","#fff2cc",""],["X","#e6b8af",""],"",["","#c9daf8",""],["2","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["X","#e6b8af",""],"",["","#b4a7d6",""],["","#b4a7d6",""]],["Dương",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],""],["Huy",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["","#ead1dc",""],["","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Quý",["X","#e6b8af",""],"",["","#fff2cc",""],["1","#fff2cc",""],["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],"",["X","#e6b8af",""],""],["Bỉm",["","#d5a6bd",""],["","#d5a6bd",""],["","#fff2cc",""],["","#fff2cc",""],["","#d0e0e3",""],["","#d0e0e3",""],["","#c9daf8",""],["","#c9daf8",""],["","#cfe2f3",""],["","#cfe2f3",""],["","#ead1dc",""],["","#ead1dc",""],["","#b4a7d6",""],["","#b4a7d6",""]],["Kết quả trận đấu",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],"",["Thua","#e06666",""],""],["","2","7","3","5","1","2","2","5","6","10","3","5","6","8"],["","","","FC CT2A","","","","","","","","","","",""],["Chú Thích","","","Chương Dương","","","","","","","","","","",""],["",["X","#e6b8af",""],"","","","","","","","","","","","",""],["","","","","","","","","","","","","","",""],["",["","#ff9900",""],["","#ff9900",""],"","","","","","","","","","","",""]]},{"name":"RULE","grid":[["MỘT SỐ ĐIỀU LUẬT TẠI 29K1 FC",""],["Cập nhật ngày 01/07/2026",""],["",""],["[LUẬT CHUNG]",""],["- Tôn trọng đồng đội, lẫn đối thủ.",""],["- Đá lành mạnh, không tay chân miệng,",""],["- Đóng quỹ đúng hạn.","Anh em có thể xin nợ, nhưng không quá 1 tháng"],["- Đăng ký đá mỗi tuần trước 24 tiếng so với lịch đá.","Việc đổi đăng ký trước 24 tiếng so với lịch đá thì sẽ phải chịu một số điểm trừ sau:"],["","- Từ \"Đá được\" sang \"Không đá được\": Phạt 10k"],["","- Từ \"Không đá được\" sang \"Đá được\": Nếu đội hôm đó đông thì chịu khó là không được ưu tiên đá nhiều."],["",""],["- Cap/Vice cap có quyền cao nhất trong các quyết định trên sân",""],["",""],["[LUẬT CHI TIÊU]",""],["THƯỞNG THEO TRẬN (Chỉ áp dụng trận đá đối)",""],["- MVP: 10k/trận (Thòng, GK x2)",""],["- Ghi bàn: 5k/bàn",""],["- Kiến tạo: 2k/bàn",""],["- Thủ môn: 25k/trận",""],["- Giữ sạch lưới (GK): 10k/trận",""],["",""],["PHẠT THEO TRẬN",""],["- Đến muộn: 1k/phút (Max 40k)",""],["- Mặc sai áo: 10k",""],["- Huỷ trận dưới 2 tiếng: 30k",""],["- Đổi vote: 10k (từ \"Đá được\" sang \"Không đá được\" trước 12h giờ bóng lăn)",""],["",""],["CHI TIÊU NGOÀI LỀ",""],["- Quản lý đội (Quỹ, đặt đối, ...): ~100k/tháng",""],["- Làm video trận đấu: 10k",""],["- Quay trận đấu (Tốt, full): 20k",""]]}],"fund":[]}/*END*/;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const T = c => typeof c === 'string' ? c : (c ? c[0] : '');
+const BG = c => Array.isArray(c) ? c[1] : '';
+const HREF = c => Array.isArray(c) ? c[2] : '';
+const num = s => { const m = String(s ?? '').replace(/[^\d-]/g, ''); return m === '' || m === '-' ? null : parseInt(m, 10); };
+const int = s => /^\d+$/.test(String(s).trim()) ? +String(s).trim() : 0;
+const alias = n => CONFIG.aliases[n] || n;
+const money = v => v == null ? '—' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('vi-VN') + 'đ';
+const ddmm = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+const initials = n => n.replace(/^[A-Z]\.\s*/, '').split(/\s+/).map(w => w[0]).join('').slice(-2).toUpperCase();
+const YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>';
+
+/* ---------- Đọc Google Sheet (bản xem HTML giữ được màu ô và link) ---------- */
+function unwrap(h) { const m = /[?&]q=([^&]+)/.exec(h || ''); return h && h.includes('google.com/url') && m ? decodeURIComponent(m[1]) : (h || ''); }
+function htmlToGrid(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const css = [...doc.querySelectorAll('style')].map(s => s.textContent).join('\n');
+  const bgs = {};
+  for (const m of css.matchAll(/\.(s\d+)\{([^}]*)\}/g)) { const b = /background-color:([^;]+);/.exec(m[2]); bgs[m[1]] = b ? b[1].trim().toLowerCase() : ''; }
+  const table = doc.querySelector('table.waffle'); if (!table) return [];
+  const out = [], occ = new Set();
+  for (const tr of table.querySelectorAll('tr')) {
+    const tds = [...tr.children].filter(td => td.tagName === 'TD' && !/freezebar/.test(td.className));
+    if (!tds.length) continue;
+    const r = out.length, line = []; let c = 0;
+    for (const td of tds) {
+      while (occ.has(r + ',' + c)) { line.push(''); c++; }
+      const cs = +td.getAttribute('colspan') || 1, rs = +td.getAttribute('rowspan') || 1;
+      for (let dr = 0; dr < rs; dr++) for (let dc = 0; dc < cs; dc++) if (dr || dc) occ.add((r + dr) + ',' + (c + dc));
+      td.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+      const t = td.textContent.trim();
+      const cls = (td.className.match(/\bs\d+\b/) || [''])[0];
+      let bg = bgs[cls] || ''; if (bg === '#ffffff') bg = '';
+      const a = td.querySelector('a[href]'); const h = a ? unwrap(a.getAttribute('href')) : '';
+      line.push(bg || h ? [t, bg, h] : t); c++;
+      for (let k = 1; k < cs; k++) { line.push(''); c++; }
+    }
+    while (occ.has(r + ',' + c)) { line.push(''); c++; }
+    out.push(line);
+  }
+  return out;
+}
+const wanted = n => /^\d{4}$/.test(n) || n.trim().toUpperCase() === 'RULE' || /Tháng\s*\d+\s*năm\s*\d{4}/i.test(n);
+async function fetchText(url, ms = 12000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error(r.status); return await r.text(); } finally { clearTimeout(t); }
+}
+async function fetchBook(id) {
+  const root = await fetchText(`https://docs.google.com/spreadsheets/d/${id}/htmlview`);
+  const tabs = [...root.matchAll(/\{name: "((?:[^"\\]|\\.)*)", pageUrl: "[^"]*", gid: "(\d+)"/g)]
+    .map(m => ({ name: m[1].replace(/\\x([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\\//g, '/'), gid: m[2] }))
+    .filter(t => wanted(t.name));
+  return Promise.all(tabs.map(async t => ({ name: t.name, grid: htmlToGrid(await fetchText(`https://docs.google.com/spreadsheets/d/${id}/htmlview/sheet?headers=true&gid=${t.gid}`)) })));
+}
+
+/* ---------- Diễn giải dữ liệu ---------- */
+function hex(c) { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); return m ? [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)) : null; }
+function near(a, b) { const x = hex(a), y = hex(b); return !!(x && y && Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 24); }
+function legend(g, label, def) { for (const r of g) for (const c of r) if (T(c) === label && BG(c)) return BG(c); return def; }
+function resultOf(s) { s = String(s || '').toUpperCase(); if (s.includes('THẮNG')) return 'W'; if (s.includes('HOÀ') || s.includes('HÒA')) return 'D'; if (s.includes('THUA')) return 'L'; if (s.includes('NGHỈ')) return 'off'; if (s.includes('NỘI BỘ')) return 'I'; return ''; }
+function colors(g) { return { mvp: legend(g, 'MVP', '#ff9902'), gk: legend(g, 'GK', '#b6d7a8'), opp: legend(g, 'Đá đội đối thủ', '#ff00ff') }; }
+function readLine(gc, ac, col) {
+  const tg = T(gc).toUpperCase(), ta = T(ac).toUpperCase();
+  if (tg === 'X' || ta === 'X') return null;
+  const bg = [BG(gc), BG(ac)];
+  return { g: int(tg), a: int(ta), mvp: bg.some(b => near(b, col.mvp)), gk: bg.some(b => near(b, col.gk)), opp: bg.some(b => near(b, col.opp)) };
+}
+
+function parseYearRows(year, g) {
+  const hi = g.findIndex(r => r.some(c => T(c) === 'Đối') && r.some(c => T(c) === 'Ngày'));
+  const H = g[hi].map(T); const col = colors(g);
+  const f = k => H.findIndex(t => t.toLowerCase().startsWith(k));
+  const cT = f('giờ'), cD = f('ngày'), cO = f('đối'), cV = f('sân'), cR = f('kết quả'), cK = f('kèo'), cS = f('tỷ số'), cL = f('link');
+  const roster = []; for (let j = cL + 1; j < H.length && H[j]; j += 2) roster.push({ name: alias(H[j]), j });
+  const matches = [];
+  for (let i = hi + 1; i < g.length; i++) {
+    const r = g[i]; if (T(r[0]).toUpperCase().startsWith('TỔNG KẾT')) break;
+    const dm = /^(\d{1,2})\/(\d{1,2})/.exec(T(r[cD])); if (!dm) continue;
+    const opp = T(r[cO]); let res = resultOf(T(r[cR])); const gf = num(T(r[cS])), ga = num(T(r[cS + 1]));
+    if (/NGHỈ/i.test(opp)) res = 'off';
+    if (!res && gf != null && ga != null) res = gf > ga ? 'W' : gf < ga ? 'L' : 'D';
+    if (!res && !opp) continue;
+    const lc = r[cL]; let video = HREF(lc) || (/^https?:\/\//.test(T(lc)) ? T(lc) : '');
+    const m = { year, date: new Date(year, dm[2] - 1, +dm[1]), time: T(r[cT]), opp, venue: T(r[cV]), keo: T(r[cK]), res: res || 'up', gf, ga, video, lines: {} };
+    if (['W', 'D', 'L', 'I'].includes(m.res)) for (const p of roster) { const l = readLine(r[p.j], r[p.j + 1], col); if (l) m.lines[p.name] = l; }
+    matches.push(m);
+  }
+  return { roster: roster.map(p => p.name), matches };
+}
+
+function parseYearCols(year, g) {
+  const dre = /^(\d{1,2})\/(\d{1,2})$/;
+  const hi = g.findIndex(r => r.filter(c => dre.test(T(c))).length >= 3);
+  const dcols = []; g[hi].forEach((c, j) => { if (dre.test(T(c))) dcols.push(j); });
+  const rowOf = k => g.findIndex(r => T(r[0]).toLowerCase().startsWith(k));
+  const rR = rowOf('kết quả'), rO = rowOf('đối'), rV = rowOf('sân'); const col = colors(g);
+  const players = []; for (let i = hi + 1; i < (rR > 0 ? rR : g.length); i++) { const n = T(g[i][0]); if (n) players.push({ name: alias(n), i }); }
+  const matches = dcols.map(j => {
+    const dm = dre.exec(T(g[hi][j]));
+    const res = rR >= 0 ? resultOf(T(g[rR][j])) : '';
+    const gf = rR >= 0 ? num(T(g[rR + 1]?.[j])) : null, ga = rR >= 0 ? num(T(g[rR + 1]?.[j + 1])) : null;
+    const m = { year, date: new Date(year, dm[2] - 1, +dm[1]), time: '', opp: rO >= 0 ? T(g[rO][j]) : '', venue: rV >= 0 ? T(g[rV][j]) : '', keo: '', res: res || 'up', gf, ga, video: '', lines: {} };
+    if (['W', 'D', 'L', 'I'].includes(m.res)) for (const p of players) { const l = readLine(g[p.i][j], g[p.i][j + 1], col); if (l) m.lines[p.name] = l; }
+    return m;
+  });
+  return { roster: players.map(p => p.name), matches };
+}
+
+function parseRules(g) {
+  const out = []; for (const r of g) { const a = T(r[0]), b = T(r[1]); if (a || b) out.push([a, b]); } return out;
+}
+
+const CTT_BG = '#ffff00';   // ô vàng ở cột CTT = khoản chưa thanh toán
+function parseFundTab(name, g) {
+  const mm = /Tháng\s*(\d+)\s*năm\s*(\d{4})/i.exec(name);
+  const find = re => { for (let i = 0; i < g.length; i++) for (let j = 0; j < g[i].length; j++) if (re.test(T(g[i][j]))) return [i, j]; return null; };
+  const lastVal = i => { const r = g[i] || []; for (let j = r.length - 1; j >= 0; j--) { const v = num(T(r[j])); if (v != null && T(r[j]).match(/\d/)) return v; } return null; };
+  const pick = re => { const p = find(re); return p ? { label: T(g[p[0]][p[1]]), v: lastVal(p[0]) } : null; };
+  const hi = g.findIndex(r => T(r[0]).startsWith('Ngày') && T(r[1]).startsWith('Nguồn'));
+  const tx = [];
+  for (let i = hi + 1; hi >= 0 && i < g.length; i++) {
+    const r = g[i]; const d = T(r[0]), who = T(r[1]), amt = num(T(r[2]));
+    if (!d && !who) continue; if (amt == null) continue;
+    tx.push({ date: d, who: who.replace(/^\./, ''), amt, kind: T(r[3]), note: T(r[4]), ctt: near(BG(r[5]), CTT_BG), off: i - hi });
+  }
+  let members = null; const ct = find(/^Cầu thủ$/);
+  if (ct) {
+    const [r0, c0] = ct; const heads = g[r0].slice(c0, c0 + 7).map(c => T(c).replace(/\s*\n\s*/g, ' '));
+    const rows = []; for (let i = r0 + 1; i < g.length && T(g[i][c0]); i++) rows.push(g[i].slice(c0, c0 + 7).map((c, k) => k ? num(T(c)) : T(c)));
+    const ti = heads.findIndex(h => /^TỔNG/i.test(h));
+    members = { heads, rows, totalIdx: ti, carryIdx: heads.findIndex((h, i) => i > ti && /^Dư nợ/i.test(h)) };
+  }
+  return { key: mm ? `${mm[2]}-${mm[1].padStart(2, '0')}` : name, label: mm ? `Tháng ${+mm[1]}/${mm[2]}` : name, total: pick(/^TỔNG TIỀN QUỸ/i), open: pick(/^Tính đến hết/i), change: pick(/^Thay đổi trong/i), tx, members };
+}
+
+function build(snap) {
+  const D = { matches: [], rosters: {}, rules: null, fund: [], savedAt: snap.savedAt };
+  for (const t of snap.stats) {
+    if (/^\d{4}$/.test(t.name)) {
+      const y = +t.name, g = t.grid;
+      const rowsFmt = g.some(r => r.some(c => T(c) === 'Đối') && r.some(c => T(c) === 'Ngày'));
+      try { const p = rowsFmt ? parseYearRows(y, g) : parseYearCols(y, g); D.matches.push(...p.matches); D.rosters[y] = p.roster; } catch (e) { console.warn('Không đọc được tab', t.name, e); }
+    } else if (t.name.trim().toUpperCase() === 'RULE') D.rules = parseRules(t.grid);
+  }
+  D.matches.sort((a, b) => a.date - b.date);
+  for (const t of snap.fund) if (/Tháng/i.test(t.name)) { try { D.fund.push(parseFundTab(t.name, t.grid)); } catch (e) { console.warn(e); } }
+  D.fund.sort((a, b) => b.key.localeCompare(a.key));
+  // Công nợ tự tính: TỔNG mỗi người = cộng các dòng tích CTT của tháng đó và các tháng trước.
+  // Danh sách cầu thủ: bảng "Cầu thủ" nếu còn, cộng mọi tên có giao dịch từ tháng đó trở về trước.
+  let roster = [];
+  for (const f of [...D.fund].reverse()) {
+    const names = new Set(f.members ? f.members.rows.map(r => r[0]) : roster);
+    for (const g of D.fund) if (g.key <= f.key) for (const t of g.tx) if (t.who.trim() && !/quỹ/i.test(t.who)) names.add(t.who);
+    roster = [...names];
+    f.members = { heads: ['Cầu thủ', 'TỔNG'], rows: roster.map(n => [n, 0]), totalIdx: 1, carryIdx: -1 };
+  }
+  D.played = D.matches.filter(m => ['W', 'D', 'L', 'I'].includes(m.res));
+  D.years = [...new Set(D.matches.map(m => m.year))].sort((a, b) => b - a);
+  D.curYear = D.years[0];
+  // Cầu thủ
+  const P = {};
+  for (const m of D.played) for (const [n, l] of Object.entries(m.lines)) {
+    const p = P[n] ||= { name: n, years: {}, log: [] };
+    const y = p.years[m.year] ||= { apps: 0, g: 0, a: 0, mvp: 0, gk: 0, opp: 0 };
+    y.apps++; y.g += l.g; y.a += l.a; y.mvp += l.mvp; y.gk += l.gk; y.opp += l.opp;
+    p.log.push({ m, l });
+  }
+  for (const n of D.rosters[D.curYear] || []) P[n] ||= { name: n, years: {}, log: [] };
+  for (const p of Object.values(P)) {
+    p.tot = sum(Object.values(p.years));
+    p.current = (D.rosters[D.curYear] || []).includes(p.name);
+    p.isGK = p.tot.apps > 0 && p.tot.gk / p.tot.apps >= .3;
+    p.since = p.log.length ? p.log[0].m.date : null;
+  }
+  D.players = P;
+  return D;
+}
+function sum(arr) { const t = { apps: 0, g: 0, a: 0, mvp: 0, gk: 0, opp: 0 }; for (const y of arr) for (const k in t) t[k] += y[k] || 0; return t; }
+function statsFor(p, year) { return year === 'all' ? p.tot : (p.years[year] || sum([])); }
+function record(ms) {
+  const r = { n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0 };
+  for (const m of ms) if (['W', 'D', 'L'].includes(m.res)) { r.n++; r[m.res]++; r.gf += m.gf || 0; r.ga += m.ga || 0; }
+  return r;
+}
+
+/* ---------- Giao diện ---------- */
+let D = null, live = false;
+const ui = { year: 'all', filter: 'all', boardYear: null, cardsYear: 'all', mPage: 1, mPer: 10, fundMonth: null, fundTab: 'me', pop: null, fresh: [] };
+
+/* ---------- Tài khoản & thông báo (bản demo: lưu trong trình duyệt này) ---------- */
+const store = (() => { try { return JSON.parse(localStorage.getItem('29k1-demo')) || {}; } catch (e) { return {}; } })();
+store.claims ||= {}; store.notes ||= []; if (!store.read || Array.isArray(store.read)) store.read = {};
+const readOf = u => (store.read[u] ||= []);
+function save() { try { localStorage.setItem('29k1-demo', JSON.stringify(store)); } catch (e) {} }
+if (CONFIG.api && store.user && !store.token) { store.user = null; store.claims = {}; }
+if (!store.token) store.fund = null;   // dữ liệu quỹ chỉ giữ khi đang đăng nhập  // phiên demo cũ
+const me = () => store.user || null;
+function note(to, ic, text, href = '#quy') { store.notes.push({ id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6), to, ic, text, href, at: Date.now() }); }
+function ago(t) {
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return 'Vừa xong'; if (s < 3600) return Math.floor(s / 60) + ' phút trước'; if (s < 86400) return Math.floor(s / 3600) + ' giờ trước';
+  const d = new Date(t); return ddmm(d) + '/' + d.getFullYear();
+}
+// Thông báo = những gì đọc được từ Sheet (tháng quỹ mới, trận mới) + sự kiện đóng tiền
+function notes(u) {
+  const out = [], f = D.fund[0];
+  if (f) {
+    const due = dueOf(u, f), [y, mo] = f.key.split('-').map(Number);
+    out.push({ id: 'fund-' + f.key, ic: 'fund', at: new Date(y, mo - 1, 1).getTime(), href: '#quy',
+      text: `Quỹ ${esc(f.label.toLowerCase())} đã lên Sổ quỹ. ${due > 0 ? `Bạn cần đóng <b>${money(due)}</b>.` : 'Bạn không phải đóng thêm.'}` });
+  }
+  for (const m of D.played.filter(m => ['W', 'D', 'L'].includes(m.res)).slice(-3))
+    out.push({ id: 'm-' + m.date.getTime(), ic: 'match', at: m.date.getTime(), href: '#tran-dau',
+      text: `Trận mới ${ddmm(m.date)}: 29K1FC <b>${m.gf}–${m.ga}</b> ${esc(m.opp)} · ${RES[m.res]}` });
+  if (CONFIG.api) for (const c of Object.values(store.claims)) {
+    const mo = esc(c.label.toLowerCase()), id = 'c-' + c.name + '|' + c.month + '-' + c.status;
+    if (c.name === u) out.push({ id, ic: c.status === 'sent' ? 'pay' : c.status, at: c.at, href: '#quy', text: c.status === 'sent'
+      ? `Bạn đã báo chuyển <b>${money(c.amt)}</b> quỹ ${mo}. Đang chờ ${esc(CONFIG.captain)} xác nhận.`
+      : c.status === 'ok' ? `${esc(CONFIG.captain)} xác nhận đã nhận <b>${money(c.amt)}</b> quỹ ${mo} của bạn.`
+      : `${esc(CONFIG.captain)} chưa thấy khoản <b>${money(c.amt)}</b> quỹ ${mo}. Kiểm tra lại giúp nhé.` });
+    else if (u === CONFIG.captain && c.status === 'sent') out.push({ id: id + '-cap', ic: 'pay', at: c.at, href: '#quy', text: `<b>${esc(c.name)}</b> báo đã chuyển <b>${money(c.amt)}</b> quỹ ${mo}.` });
+  }
+  else for (const n of store.notes) if (n.to === u) out.push(n);
+  return out.sort((a, b) => b.at - a.at);
+}
+const ICON = { fund: '₫', match: 'FT', pay: '↗', ok: '✓', no: '!' };
+const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+function renderAcct() {
+  const el = document.getElementById('acct'), u = me();
+  if (!u) { el.innerHTML = `<a class="login-btn" href="#quy">Đăng nhập</a>`; return; }
+  const ns = notes(u), unread = ns.filter(n => !readOf(u).includes(n.id)).length;
+  el.innerHTML = `<button class="iconbtn" data-pop="bell" aria-expanded="${ui.pop === 'bell'}" aria-label="Thông báo${unread ? `, ${unread} chưa đọc` : ''}">${BELL}${unread ? `<span class="badge">${unread}</span>` : ''}</button>
+    <button class="who-btn" data-pop="menu" aria-expanded="${ui.pop === 'menu'}"><span class="av">${face(u)}</span><span>${esc(u)}</span></button>
+    ${ui.pop === 'bell' ? `<div class="pop" role="dialog" aria-label="Thông báo"><header><span>Thông báo</span><span class="small muted">${ns.length}</span></header>
+      <ul>${ns.map(n => `<li class="${ui.fresh.includes(n.id) ? 'new' : ''}" data-go="${n.href}"><span class="ic ${n.ic}">${ICON[n.ic]}</span><div style="min-width:0">${n.text}<time>${ago(n.at)}</time></div></li>`).join('')}</ul></div>` : ''}
+    ${ui.pop === 'menu' ? `<div class="pop"><div class="menu"><button data-act="myfund">Quỹ của tôi</button><button data-act="logout">Đăng xuất</button></div></div>` : ''}`;
+}
+/* ---------- Apps Script của Sheet quỹ ---------- */
+async function api(action, data = {}) {
+  const r = await fetch(CONFIG.api, { method: 'POST', body: JSON.stringify({ action, token: store.token, ...data }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Lỗi không rõ');
+  return j;
+}
+let pending = 0, liveCtt = null;   // liveCtt: dấu CTT đọc thẳng từ Sheet qua Apps Script   // số thao tác đang gửi; khi còn thao tác thì không ghi đè trạng thái vừa bấm
+function takeState(j) {
+  if (pending || !j?.claims) return;
+  const next = Object.fromEntries(j.claims.map(c => [c.key, c]));
+  if (JSON.stringify(next) === JSON.stringify(store.claims) && JSON.stringify(j.ctt || null) === JSON.stringify(liveCtt)) return;
+  store.claims = next; liveCtt = j.ctt || null; save(); render();
+}
+async function syncClaims() {
+  if (!CONFIG.api || !store.token) return;
+  try { takeState(await api('list')); }
+  catch (e) { if (/đăng nhập lại/.test(e.message)) { store.user = store.token = store.fund = null; save(); rebuild(); } else console.warn(e); }
+}
+// Bấm là đổi ngay trên trang, gửi lên Sheet chạy ngầm; lỗi thì trả lại như cũ
+async function cloudAct(a, k) {
+  const u = me(), f = curFund(), before = JSON.stringify(store.claims), now = Date.now();
+  const key = a === 'ok' || a === 'no' ? k : u + '|' + f.key;
+  if (a === 'paid') store.claims[key] = { key, name: u, month: f.key, label: f.label, amt: dueOf(u, f), status: 'sent', at: now };
+  else if (a === 'unpaid') delete store.claims[key];
+  else if (store.claims[key]) {
+    Object.assign(store.claims[key], { status: a, at: now });
+    const c = store.claims[key];
+    if (a === 'ok' && liveCtt) for (const m in liveCtt) if (m <= c.month) liveCtt[m] = liveCtt[m].filter(x => x[1] !== c.name);
+  }
+  ui.msg = ''; pending++; save(); render();
+  try {
+    const j = a === 'paid' ? await api('claim', { month: f.key, label: f.label, amt: dueOf(u, f) })
+      : a === 'unpaid' ? await api('cancel', { month: f.key })
+      : await api('decide', { key, status: a });
+    if (a === 'ok') ui.msg = `Đã bỏ tích CTT ${j.cleared} dòng của ${store.claims[key]?.name || ''} trong Sổ quỹ.`;
+    pending--; takeState(j); render();
+  } catch (e) {
+    pending--; store.claims = JSON.parse(before); save();
+    ui.msg = 'Không gửi được, thử lại nhé: ' + e.message; render();
+  }
+}
+// Dấu CTT: ưu tiên bản đọc thẳng từ Sheet qua Apps Script (liveCtt), vì bản công khai Google làm mới chậm vài phút.
+// Chưa có liveCtt thì khoản Kiên vừa xác nhận được trừ tạm trong 15 phút.
+function applyLive() {
+  const now = Date.now(), ok = Object.values(store.claims).filter(c => c.status === 'ok' && now - c.at < 15 * 60e3);
+  for (const f of D.fund) {
+    const L = liveCtt?.[f.key];
+    const aligned = L && L.every(([off, who]) => f.tx.some(t => t.off === off && t.who === who));
+    for (const t of f.tx) {
+      t.ctt0 ??= t.ctt;
+      t.ctt = aligned ? L.some(([off]) => off === t.off) : liveCtt ? t.ctt0 : t.ctt0 && !ok.some(c => c.name === t.who && c.month >= f.key);
+    }
+  }
+  for (const f of D.fund) {
+    const upTo = D.fund.filter(g => g.key <= f.key).flatMap(g => g.tx);
+    for (const r of f.members.rows) r[1] = upTo.filter(t => t.who === r[0] && t.ctt).reduce((a, t) => a + t.amt, 0);
+  }
+}
+setInterval(() => { if (CONFIG.api && store.token && !document.hidden) syncClaims(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncClaims(); });
+
+function doAct(a, k) {
+  const u = me(), f = D.fund.length ? curFund() : null;
+  if (CONFIG.api && ['paid', 'unpaid', 'ok', 'no'].includes(a)) { cloudAct(a, k); return; }
+  if (a === 'logout') { store.user = store.token = liveCtt = null; store.fund = null; fundLoading = null; ui.fundErr = ''; save(); rebuild(); ui.pop = null; ui.fundTab = 'me'; ui.msg = ''; }
+  else if (a === 'myfund') { ui.pop = null; ui.fundTab = 'me'; if (location.hash !== '#quy') { location.hash = '#quy'; return; } }
+  else if (a === 'paid') {
+    const due = dueOf(u, f);
+    store.claims[u + '|' + f.key] = { name: u, month: f.key, label: f.label, amt: due, status: 'sent', at: Date.now() };
+    note(u, 'pay', `Bạn đã báo chuyển <b>${money(due)}</b> quỹ ${esc(f.label.toLowerCase())}. Đang chờ ${esc(CONFIG.captain)} xác nhận.`);
+    note(CONFIG.captain, 'pay', `<b>${esc(u)}</b> báo đã chuyển <b>${money(due)}</b> quỹ ${esc(f.label.toLowerCase())}.`);
+  }
+  else if (a === 'unpaid') delete store.claims[u + '|' + f.key];
+  else if (a === 'ok' || a === 'no') {
+    const c = store.claims[k]; if (!c) return;
+    c.status = a; c.at = Date.now();
+    note(c.name, a, a === 'ok' ? `${esc(CONFIG.captain)} xác nhận đã nhận <b>${money(c.amt)}</b> quỹ ${esc(c.label.toLowerCase())} của bạn.` : `${esc(CONFIG.captain)} chưa thấy khoản <b>${money(c.amt)}</b> quỹ ${esc(c.label.toLowerCase())}. Kiểm tra lại giúp nhé.`);
+  }
+  else if (a === 'reset') { store.claims = {}; store.notes = []; store.read = {}; }
+  save(); render();
+}
+
+function scorers(m) {
+  const e = Object.entries(m.lines);
+  const g = e.filter(([, l]) => l.g).sort((a, b) => b[1].g - a[1].g).map(([n, l]) => `${esc(n)}${l.g > 1 ? ' ×' + l.g : ''}`);
+  const a = e.filter(([, l]) => l.a).sort((a, b) => b[1].a - a[1].a).map(([n, l]) => `${esc(n)}${l.a > 1 ? ' ×' + l.a : ''}`);
+  const mvp = e.filter(([, l]) => l.mvp).map(([n]) => n);
+  const gk = e.filter(([, l]) => l.gk).map(([n]) => n);
+  return { g, a, mvp, gk };
+}
+const RES = { W: 'Thắng', D: 'Hoà', L: 'Bại', off: 'Nghỉ', I: 'Nội bộ' };
+
+function matchRow(m, withYear = false) {
+  const s = scorers(m);
+  const played = ['W', 'D', 'L', 'I'].includes(m.res);
+  const wd = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][m.date.getDay()];
+  return `<div class="match">
+    <div class="d num">${ddmm(m.date)}${withYear ? `<small style="margin:2px 0 0">${m.year}</small>` : ''}<small>${wd}${m.time ? ' · ' + esc(m.time) : ''}</small></div>
+    <div style="min-width:0">
+      <div class="opp">${m.res === 'off' ? '<span class="muted">' + esc(m.opp || 'Nghỉ') + '</span>' : m.opp && m.res !== 'I' ? `<button class="opp-link" data-opp="${esc(m.opp)}">${esc(m.opp)}</button>` : esc(m.opp || 'Chưa rõ đối')}</div>
+      <div class="meta">${[m.venue, m.keo && 'Kèo ' + m.keo].filter(Boolean).map(esc).join(' · ')}</div>
+      ${played && (s.g.length || s.a.length || s.mvp.length) ? `<div class="who">
+        ${s.g.length ? `<span><span class="muted">Ghi bàn:</span> <b>${s.g.join(', ')}</b></span>` : ''}
+        ${s.a.length ? `<span><span class="muted">Kiến tạo:</span> ${s.a.join(', ')}</span>` : ''}
+        ${s.mvp.map(n => `<span class="tag mvp">MVP · ${esc(n)}</span>`).join('')}
+      </div>` : ''}
+      ${m.video ? `<a class="yt" href="${esc(m.video)}" target="_blank" rel="noopener">${YT}Xem video trận</a>` : ''}
+    </div>
+    <div class="score">${played && m.gf != null ? `<span class="s num">${m.gf}–${m.ga}</span>` : ''}<span class="pill ${m.res === 'up' ? 'off' : m.res}" title="${RES[m.res] || 'Sắp đá'}">${m.res === 'up' ? 'Sắp' : m.res === 'off' ? '–' : m.res === 'I' ? 'NB' : { W: 'T', D: 'H', L: 'B' }[m.res]}</span></div>
+  </div>`;
+}
+
+function recordStrip(r) {
+  const pct = k => r.n ? (r[k] / r.n * 100) : 0;
+  return `<div class="record num">
+    <div><b>${r.n}</b><span>Trận</span></div>
+    <div><b style="color:var(--win)">${r.W}</b><span>Thắng</span></div>
+    <div><b style="color:var(--draw)">${r.D}</b><span>Hoà</span></div>
+    <div><b style="color:var(--loss)">${r.L}</b><span>Bại</span></div>
+    <div><b style="white-space:nowrap;font-size:26px;line-height:32px">${r.gf}<span class="muted" style="font-size:18px">–${r.ga}</span></b><span>Bàn thắng–thua</span></div>
+  </div>
+  <div class="wdl" aria-hidden="true"><i style="width:${pct('W')}%;background:var(--win)"></i><i style="width:${pct('D')}%;background:var(--draw)"></i><i style="width:${pct('L')}%;background:var(--loss)"></i></div>`;
+}
+
+const FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7H8.8V13h2v6z" fill="#fff"/></svg>';
+function socialLinks() {
+  const L = CONFIG.links;
+  return `<a class="btn ghost soc fb" href="${esc(L.facebook)}" target="_blank" rel="noopener">${FB}Fanpage</a><a class="btn ghost soc yt-l" href="${esc(L.youtube)}" target="_blank" rel="noopener">${YT}Kênh YouTube</a>`;
+}
+
+const face = n => CONFIG.photos[n] ? `<img src="${esc(CONFIG.photos[n])}" alt="" loading="lazy">` : esc(initials(n));
+
+function card(p, year = 'all', extra = '') {
+  const s = statsFor(p, year);
+  const cls = !p.current ? 'old' : '';
+  const cap = p.name === CONFIG.captain ? '<i class="cap" title="Đội trưởng">C</i>' : '';
+  const st = `<div class="st num"><div><b>${s.apps}</b><span>Trận</span></div><div><b>${s.g}</b><span>Bàn</span></div><div><b>${s.a}</b><span>KT</span></div><div><b>${s.mvp}</b><span>MVP</span></div></div>`;
+  const art = CONFIG.cardPhotos[p.name];
+  if (art) return `<button class="pcard ph ${extra}" data-player="${esc(p.name)}" aria-label="Xem chỉ số ${esc(p.name)}">
+    <div class="art"><img src="${esc(art)}" alt="" loading="lazy">
+      <div class="rt num" title="Số áo">${CONFIG.numbers[p.name] ?? '&nbsp;'}</div>
+      ${posTag(p)}${cap}
+      <div class="nm">${esc(p.name)}</div></div>
+    ${st}
+  </button>`;
+  return `<button class="pcard ${cls} ${extra}" data-player="${esc(p.name)}" aria-label="Xem chỉ số ${esc(p.name)}">
+    <div class="rt num" title="Số áo">${CONFIG.numbers[p.name] ?? '&nbsp;'}</div>
+    ${posTag(p)}
+    <div class="mono">${face(p.name)}${p.name === CONFIG.captain ? '<i class="cap" title="Đội trưởng">C</i>' : ''}</div>
+    <div class="nm">${esc(p.name)}</div>
+    <div class="st num"><div><b>${s.apps}</b><span>Trận</span></div><div><b>${s.g}</b><span>Bàn</span></div><div><b>${s.a}</b><span>KT</span></div><div><b>${s.mvp}</b><span>MVP</span></div></div>
+  </button>`;
+}
+
+const POS_NAMES = { GK: 'Thủ môn', CB: 'Trung vệ', LB: 'Hậu vệ trái', RB: 'Hậu vệ phải', CDM: 'Tiền vệ phòng ngự', CM: 'Tiền vệ', CAM: 'Tiền vệ công', LW: 'Tiền đạo cánh trái', RW: 'Tiền đạo cánh phải', ST: 'Tiền đạo cắm' };
+function posTag(p) { const c = CONFIG.positions[p.name] || (p.isGK ? 'GK' : ''); return `<div class="pos"${c ? ` title="${esc(POS_NAMES[c] || c)}"` : ''}>${c}</div>`; }
+
+function viewHome() {
+  const all = record(D.played), cur = record(D.played.filter(m => m.year === D.curYear));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const next = D.matches.find(m => m.res === 'up' && m.date >= today && m.opp);
+  const form = D.played.filter(m => ['W', 'D', 'L'].includes(m.res)).slice(-5);
+  const cy = Object.values(D.players).filter(p => p.years[D.curYear]);
+  const top = k => [...cy].sort((a, b) => b.years[D.curYear][k] - a.years[D.curYear][k])[0];
+  const ts = top('g'), ta = top('a'), tm = top('mvp');
+  const goals = D.played.reduce((s, m) => s + (['W', 'D', 'L'].includes(m.res) ? m.gf || 0 : 0), 0);
+  const roster = Object.values(D.players).filter(p => p.current);
+  const lastVid = [...D.played].reverse().find(m => m.video);
+  const venues = topVenues();
+  return `
+  <section class="hero">
+    <svg class="pitch" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#f1f4fa" stroke-width="2"><rect x="10" y="10" width="580" height="280"/><line x1="300" y1="10" x2="300" y2="290"/><circle cx="300" cy="150" r="50"/><rect x="10" y="85" width="70" height="130"/><rect x="520" y="85" width="70" height="130"/></g></svg>
+    <div class="wrap">
+      <div>
+        <h1>29K1FC</h1>
+        <p class="lede">Quy tụ anh em yêu bóng đá khu vực Long Biên và lân cận. Chúng tôi hướng tới một tập thể đoàn kết với lối chơi cống hiến, không khí vui vẻ và tôn trọng đối thủ.</p>
+        <div class="facts">
+          <span class="chip">Chủ nhật · 18h00</span>
+          <span class="chip">Học lực TB-Y</span>
+          <span class="chip">Hạnh kiểm siêu tốt</span>
+          ${venues.map(v => `<span class="chip">${esc(v)}</span>`).join('')}
+        </div>
+        <div class="social">${socialLinks()}</div>
+      </div>
+      <div class="hero-stats num">
+        <div><b>${all.n}</b><span>Trận đã đá</span></div>
+        <div><b>${goals}</b><span>Bàn thắng</span></div>
+        <div><b>${all.W}<span style="font-size:24px;color:var(--band-muted)">-${all.D}-${all.L}</span></b><span>Thắng - Hoà - Bại</span></div>
+        <div><b>${D.years.length}</b><span>Mùa giải (${D.years[D.years.length - 1]}–${D.curYear})</span></div>
+      </div>
+    </div>
+  </section>
+  <main class="wrap view">
+    ${next ? `<section class="panel next">
+      <div class="date"><div class="eyebrow">${['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][next.date.getDay()]}</div><b class="num">${ddmm(next.date)}</b><div class="small muted">${esc(next.time || '')}</div></div>
+      <div style="min-width:0"><div class="eyebrow">Trận tiếp theo</div><div class="vs">29K1FC <span class="muted">vs</span> <button class="opp-link" data-opp="${esc(next.opp)}">${esc(next.opp)}</button></div><div class="small muted">${esc(next.venue || 'Sân chưa chốt')}${next.keo ? ' · Kèo ' + esc(next.keo) : ''}</div></div>
+      <a class="btn ghost" href="#tran-dau">Lịch đấu</a>
+    </section>` : ''}
+    <div class="grid2">
+      <section class="panel">
+        <div class="sec-head" style="margin-bottom:12px"><h3 style="margin:0">Mùa ${D.curYear}</h3><div class="form">${form.map(m => `<span class="pill ${m.res}" title="${RES[m.res]} · ${ddmm(m.date)} · ${esc(m.opp)} ${m.gf}–${m.ga}">${{ W: 'T', D: 'H', L: 'B' }[m.res]}</span>`).join('')}</div></div>
+        ${recordStrip(cur)}
+      </section>
+      <section class="panel">
+        <h3>Nổi bật mùa ${D.curYear}</h3>
+        <div class="board"><ol>
+          ${ts ? `<li><span class="rk">G</span><button data-player="${esc(ts.name)}">${esc(ts.name)} <span class="muted small">· Vua phá lưới</span></button><span class="v num">${ts.years[D.curYear].g}</span></li>` : ''}
+          ${ta ? `<li><span class="rk">A</span><button data-player="${esc(ta.name)}">${esc(ta.name)} <span class="muted small">· Kiến tạo nhiều nhất</span></button><span class="v num">${ta.years[D.curYear].a}</span></li>` : ''}
+          ${tm && tm.years[D.curYear].mvp ? `<li><span class="rk">★</span><button data-player="${esc(tm.name)}">${esc(tm.name)} <span class="muted small">· Nhiều MVP nhất</span></button><span class="v num">${tm.years[D.curYear].mvp}</span></li>` : ''}
+        </ol></div>
+        ${lastVid ? `<a class="yt" href="${esc(lastVid.video)}" target="_blank" rel="noopener">${YT}Video mới nhất: ${esc(lastVid.opp)} (${ddmm(lastVid.date)})</a>` : ''}
+      </section>
+    </div>
+    <section>
+      <div class="sec-head" style="margin-bottom:14px"><h2>Đội hình ${D.curYear}</h2><a class="btn ghost" href="#cau-thu">Tất cả cầu thủ</a></div>
+      <div class="cards">${roster.sort((a, b) => (statsFor(b, D.curYear).apps - statsFor(a, D.curYear).apps)).slice(0, 8).map(p => card(p, D.curYear)).join('')}</div>
+    </section>
+    <section class="join">
+      <div>
+        <div class="eyebrow" style="color:var(--band-muted)">Tham gia cùng đội</div>
+        <h2 style="margin:8px 0 12px">Muốn ra sân với 29K1FC?</h2>
+        <p>Đội đá đều đặn mỗi tuần, chia đều tiền sân bằng quỹ tháng, có thưởng cho người ghi bàn, kiến tạo, MVP và thủ môn. Tháng nào đá dưới 2 trận được hoàn một phần quỹ.</p>
+        <p>Chỉ cần tôn trọng đồng đội, đá lành mạnh, đăng ký trước 24 tiếng và đến đúng giờ.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#luat">Xem luật đội</a>${socialLinks()}</div>
+      </div>
+      <dl>
+        <dt>Lịch đá</dt><dd>Tối Chủ nhật hằng tuần, thường 18h00 (điểm danh trước 15 phút)</dd>
+        <dt>Sân quen</dt><dd>${venues.map(esc).join(', ') || '—'}</dd>
+        <dt>Quỹ tháng</dt><dd>~100.000đ / người</dd>
+        <dt>Đối thủ</dt><dd>Giao hữu với các đội phong trào quen, có đối hằng tuần</dd>
+        <dt>Liên hệ</dt><dd>Nhắn cho fanpage: <a style="color:var(--card-gold-a)" href="${esc(CONFIG.links.facebook)}" target="_blank" rel="noopener">facebook.com/fb.29k1fc</a></dd>
+      </dl>
+    </section>
+  </main>`;
+}
+function topVenues() {
+  const c = {}; for (const m of D.played.filter(m => m.year >= D.curYear - 1)) { const v = (m.venue || '').replace(/\s*\(.*\)$/, '').replace(/\s+\d+$/, '').trim(); if (v) c[v] = (c[v] || 0) + 1; }
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => e[0]);
+}
+
+function oppKey(s) { return s.toLowerCase().normalize('NFC').replace(/^fc\s*/, '').replace(/sài đồng/g, 'sđ').replace(/c12/g, '12c').replace(/\+/g, 'plus').replace(/\s+/g, ''); }
+function viewMatches() {
+  const y = ui.year ?? D.curYear;
+  let ms = D.matches.filter(m => y === 'all' || m.year === y);
+  const r = record(ms);
+  const f = ui.filter;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const upcoming = ms.filter(m => m.res === 'up' && m.date >= today).slice(0, 3);
+  const shown = ms.filter(m => m.res !== 'up' && (f === 'all' || (f === 'video' ? m.video : m.res === f))).slice().reverse();
+  const per = ui.mPer, pages = Math.max(1, Math.ceil(shown.length / per));
+  const pg = ui.mPage = Math.min(Math.max(1, ui.mPage), pages);
+  const pageMs = shown.slice((pg - 1) * per, pg * per);
+  const h2h = {};
+  for (const m of D.played) if (['W', 'D', 'L'].includes(m.res) && m.opp) { const k = oppKey(m.opp); const o = h2h[k] ||= { name: m.opp, n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0 }; o.name = m.opp; o.n++; o[m.res]++; o.gf += m.gf || 0; o.ga += m.ga || 0; }
+  const opps = Object.values(h2h).sort((a, b) => b.n - a.n);
+  return `<main class="wrap view">
+    <div class="sec-head"><h2>Trận đấu</h2>
+      <div class="seg" data-set="year">${['all', ...D.years].map(v => `<button aria-pressed="${v === y}" data-v="${v}">${v === 'all' ? 'Tất cả' : v}</button>`).join('')}</div></div>
+    <div>${recordStrip(r)}</div>
+    <div class="grid2 split">
+      <section class="panel">
+        <div class="seg" data-set="filter" style="margin-bottom:6px">${[['all', 'Tất cả'], ['W', 'Thắng'], ['D', 'Hoà'], ['L', 'Bại'], ['video', 'Có video']].map(([v, l]) => `<button aria-pressed="${v === f}" data-v="${v}">${l}</button>`).join('')}</div>
+        ${upcoming.length && f === 'all' && pg === 1 ? `<div class="eyebrow" style="margin-top:12px">Sắp đá</div>${upcoming.map(m => matchRow(m, true)).join('')}<div class="eyebrow" style="margin-top:18px">Đã đá</div>` : ''}
+        ${shown.length ? pageMs.map(m => matchRow(m, true)).join('') + pager(pg, pages, shown.length, per) : '<p class="muted">Không có trận nào.</p>'}
+      </section>
+      <section class="panel">
+        <h3>Đối đầu (mọi mùa) <span class="muted small">· ${opps.length} đội, bấm để xem</span></h3>
+        <div class="tbl-wrap h2h"><table class="t num"><thead><tr><th>Đối</th><th class="r">Trận</th><th class="r">T-H-B</th><th class="r">Bàn</th></tr></thead><tbody>
+          ${opps.map(o => `<tr class="click" data-opp="${esc(o.name)}"><td><button class="opp-link">${esc(o.name)}</button></td><td class="r">${o.n}</td><td class="r"><span style="color:var(--win)">${o.W}</span>-<span style="color:var(--draw)">${o.D}</span>-<span style="color:var(--loss)">${o.L}</span></td><td class="r">${o.gf}–${o.ga}</td></tr>`).join('')}
+        </tbody></table></div>
+      </section>
+    </div>
+  </main>`;
+}
+
+function pager(pg, pages, total, per) {
+  const nums = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+  let out = `<button data-page="${pg - 1}" ${pg === 1 ? 'disabled' : ''} aria-label="Trang trước">‹</button>`;
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] > 1) out += '<span class="gap">…</span>';
+    out += `<button data-page="${n}" ${n === pg ? 'aria-current="page"' : ''}>${n}</button>`;
+  });
+  out += `<button data-page="${pg + 1}" ${pg === pages ? 'disabled' : ''} aria-label="Trang sau">›</button>`;
+  const sizes = `<span class="seg" data-set="mPer" role="group" aria-label="Số trận mỗi trang">${[10, 20, 50, 100].map(n => `<button aria-pressed="${n === per}" data-v="${n}">${n}</button>`).join('')}</span>`;
+  return `${pages > 1 ? `<nav class="pager" aria-label="Trang">${out}</nav>` : ''}<div class="muted small pager-info"><span>Trận ${(pg - 1) * per + 1}–${Math.min(pg * per, total)} trên ${total}</span><span style="display:flex;align-items:center;gap:6px">Mỗi trang ${sizes}</span></div>`;
+}
+
+function viewPlayers() {
+  const y = ui.cardsYear;
+  const all = Object.values(D.players).filter(p => y === 'all' || p.years[y] || (y === D.curYear && p.current));
+  const cur = all.filter(p => p.current);
+  const key = p => { const s = statsFor(p, y); return s.g + s.a; };
+  const sort = arr => arr.sort((a, b) => key(b) - key(a) || statsFor(b, y).apps - statsFor(a, y).apps);
+  return `<main class="wrap view">
+    <div class="sec-head"><h2>Cầu thủ</h2>
+      <div class="seg" data-set="cardsYear">${['all', ...D.years].map(v => `<button aria-pressed="${v === y}" data-v="${v}">${v === 'all' ? 'Sự nghiệp' : v}</button>`).join('')}</div></div>
+    <p class="muted small" style="margin:-12px 0 0">Bấm vào thẻ để xem chỉ số chi tiết từng năm.</p>
+    <section><div class="eyebrow" style="margin-bottom:10px">Thành viên hiện tại · ${cur.length}</div>
+      <div class="cards">${sort(cur).map(p => card(p, y)).join('')}</div></section>
+  </main>`;
+}
+
+function viewBoards() {
+  const y = ui.boardYear ?? D.curYear;
+  const ps = Object.values(D.players).map(p => ({ p, s: statsFor(p, y) })).filter(x => x.s.apps);
+  const board = (title, k, fmt = v => v) => {
+    const rows = [...ps].sort((a, b) => b.s[k] - a.s[k] || a.s.apps - b.s.apps).filter(x => x.s[k] > 0).slice(0, 10);
+    const max = rows[0]?.s[k] || 1;
+    return `<section class="panel board"><h3>${title}</h3>${rows.length ? `<ol>${rows.map((x, i) => `<li><span class="rk num${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</span><div style="min-width:0"><button data-player="${esc(x.p.name)}">${esc(x.p.name)}</button><div class="bar" style="width:${x.s[k] / max * 100}%"></div></div><span class="v num">${fmt(x.s[k])}</span></li>`).join('')}</ol>` : '<p class="muted small">Chưa có dữ liệu.</p>'}</section>`;
+  };
+  const ratio = [...ps].filter(x => x.s.apps >= 5).map(x => ({ ...x, r: (x.s.g + x.s.a) / x.s.apps })).sort((a, b) => b.r - a.r).slice(0, 10);
+  return `<main class="wrap view">
+    <div class="sec-head"><h2>Bảng xếp hạng</h2>
+      <div class="seg" data-set="boardYear">${['all', ...D.years].map(v => `<button aria-pressed="${v === y}" data-v="${v}">${v === 'all' ? 'Mọi mùa' : v}</button>`).join('')}</div></div>
+    <div class="grid3">
+      ${board('Vua phá lưới', 'g')}
+      ${board('Kiến tạo', 'a')}
+      ${board('MVP', 'mvp')}
+      ${board('Chuyên cần (số trận)', 'apps')}
+      ${board('Bắt chính (trận làm thủ môn)', 'gk')}
+      <section class="panel board"><h3>Hiệu suất G+A mỗi trận <span class="muted small">(từ 5 trận)</span></h3><ol>${ratio.map((x, i) => `<li><span class="rk num${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</span><div style="min-width:0"><button data-player="${esc(x.p.name)}">${esc(x.p.name)}</button><div class="bar" style="width:${x.r / (ratio[0]?.r || 1) * 100}%"></div></div><span class="v num">${x.r.toFixed(2)}</span></li>`).join('')}</ol></section>
+    </div>
+    <p class="muted small">MVP và thủ môn được đánh dấu bằng màu ô trong Google Sheet. Một số trận cũ chưa tô màu nên số MVP có thể thấp hơn thực tế.</p>
+  </main>`;
+}
+
+function viewRules() {
+  const R = D.rules || [];
+  let html = '', open = false;
+  const close = () => { if (open) { html += '</ul>'; open = false; } };
+  let title = 'Luật đội', updated = '';
+  R.forEach(([a, b], i) => {
+    if (i === 0) { title = a; return; }
+    if (/^Cập nhật/i.test(a)) { updated = a; return; }
+    if (/^\[.*\]$/.test(a)) { close(); html += `<h3>${esc(a.replace(/[\[\]]/g, ''))}</h3>`; return; }
+    if (!open) { html += '<ul>'; open = true; }
+    if (a && !a.startsWith('-')) { html += `<li class="sub">${esc(a)}</li>`; if (b) html += `<li>${esc(b)}</li>`; return; }
+    const txt = esc((a || b).replace(/^-\s*/, '').replace(/\bTM\b/g, 'GK')).replace(/(\d+k)/g, '<b>$1</b>');
+    html += a ? `<li>${txt}${b ? `<span class="note">${esc(b)}</span>` : ''}</li>` : `<li style="list-style:none"><span class="note">${esc(b.replace(/^-\s*/, ''))}</span></li>`;
+  });
+  close();
+  return `<main class="wrap view">
+    <div class="sec-head"><h2>Luật đội</h2><span class="muted small">${esc(updated)}</span></div>
+    <section class="panel rules" style="max-width:760px">${html || '<p class="muted">Chưa có luật.</p>'}</section>
+  </main>`;
+}
+
+function fundMembers() {
+  const s = new Set(store.names || []); for (const f of D.fund) for (const r of f.members?.rows || []) s.add(r[0]);
+  return [...s].sort((a, b) => a.localeCompare(b, 'vi'));
+}
+function dueOf(u, f) { const M = f.members, r = M?.rows.find(x => x[0] === u); return r && M.totalIdx > 0 ? r[M.totalIdx] : null; }
+const curFund = () => D.fund.find(x => x.key === ui.fundMonth) || D.fund[0];
+
+function viewLogin() {
+  return `<main class="wrap view"><section class="panel lockbox">
+    <h2 style="font-family:var(--display);font-size:32px;text-transform:uppercase">Quỹ đội</h2>
+    <p class="muted">Đăng nhập bằng tài khoản 29K1FC cấp để xem quỹ đội.</p>
+    <form id="loginform" class="loginf">
+      <label for="lg-name" class="vh">Tên cầu thủ</label>
+      <select id="lg-name"><option value="">Chọn tên của bạn</option>${fundMembers().map(n => `<option>${esc(n)}</option>`).join('')}</select>
+      <label for="lg-pw" class="vh">Mật khẩu</label>
+      <input id="lg-pw" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+      <button class="btn big" type="submit">Đăng nhập</button>
+    </form>
+    <div class="err" id="pwerr"></div>
+  </section></main>`;
+}
+
+function viewFund() {
+  const u = me();
+  if (!u) return viewLogin();
+  if (!D.fund.length) return `<main class="wrap view"><p class="muted">${fundLoading ? 'Đang tải Sổ quỹ…' : ui.fundErr ? esc(ui.fundErr) : 'Chưa có dữ liệu quỹ.'}</p></main>`;
+  const f = curFund();
+  const cap = u === CONFIG.captain;
+  const pending = cap ? Object.values(store.claims).filter(c => c.status === 'sent').length : 0;
+  const tabs = [['team', 'Toàn đội'], ['me', u], ...(cap ? [['duyet', 'Duyệt đóng tiền']] : [])];
+  if (!tabs.some(t => t[0] === ui.fundTab)) ui.fundTab = 'me';
+  return `<main class="wrap view">
+    <div class="sec-head"><h2>Quỹ đội</h2>
+      <div class="seg" data-set="fundMonth">${D.fund.map(x => `<button aria-pressed="${x === f}" data-v="${x.key}">${esc(x.label)}</button>`).join('')}</div></div>
+    <div class="ftabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ftab="${k}" aria-selected="${ui.fundTab === k}">${esc(l)}${k === 'duyet' && pending ? `<span class="cnt">${pending}</span>` : ''}</button>`).join('')}</div>
+    ${ui.msg ? `<p class="demo-note" role="status">${esc(ui.msg)}</p>` : ''}
+    ${ui.fundTab === 'team' ? fundTeam(f) : ui.fundTab === 'duyet' ? fundQueue(f) : fundMine(u, f)}
+  </main>`;
+}
+
+// Yêu cầu báo chuyển của tháng f. Đã xác nhận mà Sổ quỹ vẫn ghi nợ (Kiên tích lại CTT, hoặc có khoản mới;
+// chưa có dữ liệu trực tiếp từ Apps Script thì đợi qua 15 phút) thì coi như chưa đóng để cầu thủ báo chuyển lại.
+function claimOf(name, f) {
+  const c = store.claims[name + '|' + f.key];
+  return c && c.status === 'ok' && (liveCtt || Date.now() - c.at >= 15 * 60e3) && dueOf(name, f) > 0 ? null : c;
+}
+
+function fundMine(u, f) {
+  const M = f.members, due = dueOf(u, f);
+  const row = M?.rows.find(r => r[0] === u);
+  const tx = f.tx.filter(t => t.who === u), unpaid = unpaidUpTo(f, u);
+  const carry = row ? due - unpaid.reduce((a, t) => a + t.amt, 0) : 0;
+  const st = claimOf(u, f)?.status;
+  const owe = due > 0;
+  const memo = `29K1FC ${u} ${f.label.replace('Tháng ', 'T')}`;
+  const state = due == null ? `<span class="state none">Không có tên trong bảng quỹ ${esc(f.label.toLowerCase())}</span>`
+    : !owe ? `<span class="state ok">✓ Không cần đóng thêm</span>`
+    : st === 'ok' ? `<span class="state ok">✓ Đã đóng · chờ cập nhật Sổ quỹ</span>`
+    : st === 'sent' ? `<span class="state sent">Đã báo chuyển · chờ ${esc(CONFIG.captain)} xác nhận</span>`
+    : st === 'no' ? `<span class="state no">${esc(CONFIG.captain)} chưa thấy tiền · kiểm tra lại</span>`
+    : `<span class="state none">Chưa đóng</span>`;
+  const action = owe && st === 'sent' ? `<button class="btn ghost on-band" data-act="unpaid">Huỷ báo chuyển</button>`
+    : owe && st !== 'ok' ? `<button class="btn big" data-act="paid">Tôi đã chuyển tiền</button>` : '';
+  const history = D.fund.filter(x => dueOf(u, x) != null).map(x => [x, x.tx.reduce((a, t) => a + (t.who === u && t.ctt ? t.amt : 0), 0)]);
+  return `<section class="due">
+      <div class="l">
+        <span class="eyebrow" style="color:var(--band-muted)">${owe ? 'Bạn cần đóng' : due < 0 ? 'Quỹ đang giữ của bạn' : 'Số tiền cần đóng'} · ${esc(f.label)}</span>
+        <div class="amt num">${due == null ? '—' : money(Math.abs(due))}</div>
+        ${state}
+        ${owe ? `<p class="small" style="color:var(--band-muted);margin:0">Quét mã QR bằng app ngân hàng, ghi đúng nội dung chuyển khoản, rồi bấm nút bên dưới để thông báo với thủ quỹ.</p>` : due < 0 ? `<p class="small" style="color:var(--band-muted);margin:0">Số âm: quỹ đang nợ bạn (thưởng, hoàn trả chưa nhận). Bạn không phải đóng thêm.</p>` : ''}
+        ${action}
+      </div>
+      ${owe && st !== 'ok' ? `<div class="r">
+        ${CONFIG.payQR ? `<img class="qr" src="${esc(CONFIG.payQR)}" alt="Mã QR chuyển khoản cho ${esc(CONFIG.captain)}">` : `<div class="qr ph">Mã QR nhận tiền của ${esc(CONFIG.captain)} sẽ hiện ở đây</div>`}
+        ${CONFIG.bank.account ? `<div class="bank small"><b>${esc(CONFIG.bank.holder)}</b><span>${esc(CONFIG.bank.name)} · <span class="num">${esc(CONFIG.bank.account)}</span></span><button class="linkish" data-copy="${esc(CONFIG.bank.account)}">Sao chép số tài khoản</button></div>` : ''}
+        <span class="small" style="color:var(--band-muted)">Nội dung chuyển khoản</span>
+        <span class="memo">${esc(memo)}</span>
+        <button class="linkish" data-copy="${esc(memo)}">Sao chép nội dung</button>
+      </div>` : ''}
+    </section>
+    <div class="grid2">
+      <section class="panel"><h3>Khoản chưa thanh toán · ${esc(f.label)}</h3>
+        ${row ? `<div class="lines num">${unpaid.map(t => `<div><span>${esc(t.kind)}${t.note ? ` <span class="muted">· ${esc(t.note)}</span>` : ''}<span class="muted small" style="display:block">${esc(t.date)}</span></span><span class="${t.amt > 0 ? 'neg-amt' : 'pos-amt'}">${t.amt > 0 ? '+' : ''}${money(t.amt)}</span></div>`).join('')}
+          ${carry ? `<div><span>Dư nợ khác</span><span class="${carry > 0 ? 'neg-amt' : 'pos-amt'}">${carry > 0 ? '+' : ''}${money(carry)}</span></div>` : ''}
+          <div class="sumrow"><span>TỔNG</span><span class="${owe ? 'neg-amt' : due < 0 ? 'pos-amt' : ''}">${money(due)}</span></div></div>`
+        : `<p class="muted">Tháng này Sổ quỹ không có dòng của bạn.</p>`}
+      </section>
+      <section class="panel"><h3>Tất cả khoản trong tháng ${+f.key.slice(5)}/${f.key.slice(2, 4)} · ${tx.length}</h3>
+        ${tx.length ? `<div class="tbl-wrap"><table class="t num"><thead><tr><th>Ngày</th><th>Nội dung</th><th>Ghi chú</th><th class="r">Số tiền</th><th></th></tr></thead><tbody>
+          ${tx.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.kind)}</td><td class="muted">${esc(t.note)}</td><td class="r">${t.amt > 0 ? '+' : ''}${money(t.amt)}</td><td>${t.ctt ? '<span class="tag ctt">Chưa TT</span>' : ''}</td></tr>`).join('')}
+        </tbody></table></div>` : `<p class="muted">Không có khoản nào ghi tên bạn trong tháng này.</p>`}
+      </section>
+    </div>
+    ${history.length > 1 ? `<section class="panel"><h3>Các tháng</h3><div class="lines num">${history.map(([x, v]) => `<div><span>${esc(x.label)}</span><span class="${v > 0 ? 'neg-amt' : v < 0 ? 'pos-amt' : ''}">${money(v)}</span></div>`).join('')}</div></section>` : ''}`;
+}
+
+function fundQueue(f) {
+  const claims = Object.entries(store.claims).sort((a, b) => b[1].at - a[1].at);
+  const sent = claims.filter(([, c]) => c.status === 'sent');
+  const M = f.members, owing = (M?.rows || []).filter(r => r[M.totalIdx] > 0);
+  const owed = (M?.rows || []).filter(r => r[M.totalIdx] < 0);
+  const paid = claims.map(([, c]) => c).filter(c => c.status === 'ok' && c.month === f.key).sort((a, b) => (b.sent || b.at) - (a.sent || a.at));
+  const when = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)} · ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const stLabel = { sent: '<span class="tag" style="background:var(--gold-soft);color:var(--gold)">Chờ xác nhận</span>', ok: '<span class="tag gk">Đã xác nhận</span>', no: '<span class="tag" style="color:var(--loss);border:1px solid var(--loss)">Chưa thấy tiền</span>' };
+  return `<section class="panel"><h3>Chờ xác nhận · ${sent.length}</h3>
+      ${sent.length ? `<ul class="queue">${sent.map(([k, c]) => `<li>
+        <div style="min-width:0"><b>${esc(c.name)}</b> báo đã chuyển <b class="num">${money(c.amt)}</b><div class="muted small">Quỹ ${esc(c.label.toLowerCase())} · ${ago(c.at)}</div></div>
+        <div class="qa"><button class="btn okb" data-act="ok" data-k="${esc(k)}">Đã nhận</button><button class="btn nob" data-act="no" data-k="${esc(k)}">Chưa thấy</button></div>
+      </li>`).join('')}</ul>` : `<p class="muted">Chưa có ai báo chuyển tiền.</p>`}
+    </section>
+    <section class="panel"><h3>Cần đóng · ${esc(f.label)}</h3>
+      ${owing.length ? `<div class="tbl-wrap"><table class="t num"><thead><tr><th>Cầu thủ</th><th class="r">Cần đóng</th><th>Trạng thái</th></tr></thead><tbody>
+        ${owing.map(r => { const c = claimOf(r[0], f); return `<tr><td><b>${esc(r[0])}</b></td><td class="r neg-amt">${money(r[M.totalIdx])}</td><td>${c ? stLabel[c.status] : '<span class="muted">Chưa đóng</span>'}</td></tr>`; }).join('')}
+      </tbody></table></div>` : `<p class="muted">Tháng này không ai còn nợ quỹ.</p>`}
+      <p class="muted small" style="margin:12px 0 0">${CONFIG.api ? 'Bấm “Đã nhận” sẽ bỏ dấu CTT các khoản của người đó trong Sổ quỹ, cả tháng này và các tháng trước.' : 'Bấm “Đã nhận” chỉ đánh dấu trên web. Nhớ ghi khoản tiền vào Sổ quỹ để cột TỔNG về 0.'}</p>
+    </section>
+    ${paid.length ? `<section class="panel"><h3>Đã nhận · ${esc(f.label)} · ${paid.length}</h3>
+      <div class="tbl-wrap"><table class="t num"><thead><tr><th>Cầu thủ</th><th class="r">Số tiền</th><th>Báo lúc</th></tr></thead><tbody>
+        ${paid.map(c => `<tr><td><b>${esc(c.name)}</b></td><td class="r pos-amt">${money(c.amt)}</td><td class="muted">${when(c.sent || c.at)}</td></tr>`).join('')}
+        <tr><td><b>Tổng</b></td><td class="r pos-amt" style="font-weight:700">${money(paid.reduce((a, c) => a + c.amt, 0))}</td><td></td></tr>
+      </tbody></table></div></section>` : ''}
+    ${owed.length ? `<section class="panel"><h3>Quỹ đang nợ cầu thủ · ${esc(f.label)}</h3>
+      <div class="tbl-wrap"><table class="t num"><thead><tr><th>Cầu thủ</th><th class="r">Quỹ nợ</th></tr></thead><tbody>
+        ${owed.map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="r pos-amt">${money(-r[M.totalIdx])}</td></tr>`).join('')}
+      </tbody></table></div></section>` : ''}
+    ${CONFIG.api ? '' : `<p class="demo-note">Bản demo lưu trạng thái trong trình duyệt này. <button class="linkish" data-act="reset">Xoá dữ liệu demo</button></p>`}`;
+}
+
+// Bảng công nợ: các khoản chưa thanh toán (cột CTT) của tháng này và mọi tháng trước, tách theo loại
+const unpaidUpTo = (f, who) => D.fund.filter(g => g.key <= f.key).flatMap(g => g.tx.filter(t => t.who === who && t.ctt).map(t => ({ ...t, month: g.label })));
+const DEBT_COLS = [['quy', 'Tiền quỹ', /quỹ/i], ['thuong', 'Thưởng', /thưởng/i], ['phat', 'Tiền phạt', /phạt/i], ['refund', 'Refund', /hoàn|refund/i], ['luong', 'Lương', /lương/i], ['khac', 'Khác', /./]];
+function debtTable(f) {
+  const M = f.members;
+  const rows = M.rows.map(r => {
+    const by = {}, notes = {};
+    for (const t of unpaidUpTo(f, r[0])) {
+      const k = DEBT_COLS.find(c => c[2].test(t.kind))[0];
+      by[k] = (by[k] || 0) + t.amt;
+      (notes[k] ||= []).push(`${t.date} · ${t.note || t.kind} ${money(t.amt)}`);
+    }
+    const total = r[M.totalIdx], carry = total - Object.values(by).reduce((a, v) => a + v, 0);
+    return { name: r[0], by, notes, carry, total };
+  });
+  const cols = DEBT_COLS.filter(c => ['quy', 'thuong', 'phat', 'refund'].includes(c[0]) || rows.some(r => r.by[c[0]]));
+  const hasCarry = rows.some(r => r.carry);
+  const cell = (v, title) => `<td class="r${v ? '' : ' muted'}"${title ? ` title="${esc(title)}"` : ''}>${v ? (v > 0 ? '+' : '') + money(v) : '0đ'}</td>`;
+  return `<section class="panel"><h3>Công nợ từng người · ${esc(f.label)}</h3>
+    <p class="muted small" style="margin-top:-6px">Cộng các khoản chưa thanh toán (đánh dấu ở cột CTT) của tháng này và các tháng trước. Số dương: cầu thủ phải trả quỹ. Số âm: quỹ nợ cầu thủ. Di chuột vào ô để xem chi tiết.</p>
+    <div class="tbl-wrap"><table class="t num"><thead><tr><th>Cầu thủ</th>${cols.map(c => `<th class="r">${c[1]}</th>`).join('')}${hasCarry ? '<th class="r">Dư nợ khác</th>' : ''}<th class="r">TỔNG</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td><b>${esc(r.name)}</b></td>${cols.map(c => cell(r.by[c[0]] || 0, (r.notes[c[0]] || []).join('\n'))).join('')}${hasCarry ? cell(r.carry, 'Phần cột TỔNG không khớp với các dòng CTT') : ''}<td class="r ${r.total > 0 ? 'neg-amt' : r.total < 0 ? 'pos-amt' : ''}" style="font-weight:700">${money(r.total)}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+}
+
+function fundTeam(f) {
+  const inn = {}, out = {};
+  for (const t of f.tx) { const k = t.kind || 'Khác'; if (t.amt >= 0) inn[k] = (inn[k] || 0) + t.amt; else out[k] = (out[k] || 0) - t.amt; }
+  const bars = (o, color) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]); const max = e[0]?.[1] || 1; return e.map(([k, v]) => `<div class="ybar" style="grid-template-columns:110px minmax(0,1fr) 90px"><span>${esc(k)}</span><div class="track"><i style="width:${v / max * 100}%;background:${color}"></i></div><span class="num" style="text-align:right">${money(v)}</span></div>`).join(''); };
+  const M = f.members;
+  return `<div class="record fund num">
+      <div><b style="color:var(--accent)">${money(f.total?.v)}</b><span>${esc(f.total ? 'Tổng quỹ ' + f.label.toLowerCase() : 'Tổng quỹ')}</span></div>
+      <div><b>${money(f.open?.v)}</b><span>${esc(f.open?.label || 'Đầu kỳ')}</span></div>
+      <div><b style="color:${(f.change?.v || 0) >= 0 ? 'var(--win)' : 'var(--loss)'}">${f.change?.v > 0 ? '+' : ''}${money(f.change?.v)}</b><span>${esc(f.change?.label || 'Thay đổi')}</span></div>
+    </div>
+    <div class="grid2">
+      <section class="panel"><h3>Tiền vào quỹ</h3><div class="ybars">${bars(inn, 'var(--win)')}</div></section>
+      <section class="panel"><h3>Tiền ra khỏi quỹ</h3><div class="ybars">${bars(out, 'var(--loss)')}</div></section>
+    </div>
+    ${M ? debtTable(f) : ''}
+    <section class="panel"><h3>Sổ thu chi · ${f.tx.length} giao dịch</h3>
+      <div class="tbl-wrap"><table class="t num"><thead><tr><th>Ngày</th><th>Người / khoản</th><th>Nội dung</th><th>Ghi chú</th><th class="r">Số tiền</th><th>CTT</th></tr></thead><tbody>
+      ${f.tx.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.who)}</td><td>${esc(t.kind)}</td><td class="muted">${esc(t.note)}</td><td class="r ${t.amt >= 0 ? 'pos-amt' : 'neg-amt'}">${t.amt > 0 ? '+' : ''}${money(t.amt)}</td><td>${t.ctt ? '<span class="tag ctt">Chưa TT</span>' : ''}</td></tr>`).join('')}
+      </tbody></table></div></section>`;
+}
+
+function openPlayer(name) {
+  const p = D.players[name]; if (!p) return;
+  const ys = Object.keys(p.years).map(Number).sort((a, b) => b - a);
+  const max = Math.max(1, ...ys.map(y => p.years[y].g + p.years[y].a));
+  const t = p.tot;
+  const log = [...p.log].reverse();
+  const m = document.getElementById('modal');
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="Chỉ số ${esc(p.name)}">
+    <div class="head">
+      ${card(p, 'all')}
+      <div style="min-width:0">
+        <div class="eyebrow" style="color:var(--band-muted)">${p.name === CONFIG.captain ? 'Đội trưởng · ' : ''}${p.current ? 'Thành viên hiện tại' : 'Cựu thành viên'}${p.since ? ' · trận đầu ' + ddmm(p.since) + '/' + p.since.getFullYear() : ''}</div>
+        <h2>${esc(p.name)}</h2>
+        <div class="career num">
+          <div><b>${t.apps}</b><span>Trận</span></div><div><b>${t.g}</b><span>Bàn thắng</span></div><div><b>${t.a}</b><span>Kiến tạo</span></div><div><b>${t.mvp}</b><span>MVP</span></div><div><b>${t.apps ? ((t.g + t.a) / t.apps).toFixed(2) : '0'}</b><span>G+A / trận</span></div>
+        </div>
+      </div>
+      <button class="close" aria-label="Đóng" data-close>×</button>
+    </div>
+    <div class="body">
+      <section class="panel"><div class="sec-head" style="margin-bottom:12px"><h3 style="margin:0">Theo từng năm</h3><div class="legend"><span><i style="background:var(--accent)"></i>Bàn</span><span><i style="background:var(--gold)"></i>Kiến tạo</span></div></div>
+        <div class="ybars">${ys.map(y => { const s = p.years[y]; return `<div class="ybar"><b class="num">${y}</b><div class="track"><i class="g" style="width:${s.g / max * 100}%"></i><i class="a" style="width:${s.a / max * 100}%"></i></div><span class="num small" style="text-align:right">${s.g} + ${s.a}</span></div>`; }).join('') || '<p class="muted small">Chưa ra sân trận nào.</p>'}</div>
+        <div class="tbl-wrap" style="margin-top:14px"><table class="t num"><thead><tr><th>Năm</th><th class="r">Trận</th><th class="r">Bàn</th><th class="r">Kiến tạo</th><th class="r">MVP</th><th class="r">Bắt chính</th><th class="r">Bàn/trận</th></tr></thead><tbody>
+          ${ys.map(y => { const s = p.years[y]; return `<tr><td><b>${y}</b></td><td class="r">${s.apps}</td><td class="r">${s.g}</td><td class="r">${s.a}</td><td class="r">${s.mvp}</td><td class="r">${s.gk}</td><td class="r">${(s.g / s.apps).toFixed(2)}</td></tr>`; }).join('')}
+        </tbody></table></div>
+      </section>
+      <section class="panel"><h3>Nhật ký trận đấu · ${log.length} trận</h3>
+        <div class="tbl-wrap"><table class="t num"><thead><tr><th>Ngày</th><th>Đối</th><th class="r">KQ</th><th class="r">Bàn</th><th class="r">KT</th><th></th></tr></thead><tbody>
+          ${log.map(({ m, l }) => `<tr><td>${ddmm(m.date)}/${String(m.year).slice(2)}</td><td>${esc(m.opp)}</td><td class="r">${m.gf != null ? m.gf + '–' + m.ga + ' ' : ''}<span class="pill ${m.res}" title="${RES[m.res] || ''}" style="height:20px;min-width:20px;font-size:11px">${{ W: 'T', D: 'H', L: 'B', I: 'NB' }[m.res]}</span></td><td class="r">${l.g || ''}</td><td class="r">${l.a || ''}</td><td>${l.mvp ? '<span class="tag mvp">MVP</span> ' : ''}${l.gk ? '<span class="tag gk">GK</span> ' : ''}${l.opp ? '<span class="tag opp">Đá cho đối</span> ' : ''}${m.video ? `<a class="yt" style="margin:0" href="${esc(m.video)}" target="_blank" rel="noopener" aria-label="Video">${YT}</a>` : ''}</td></tr>`).join('')}
+        </tbody></table></div>
+      </section>
+    </div>
+  </div>`;
+  m.hidden = false; document.body.style.overflow = 'hidden';
+  m.querySelector('[data-close]').focus();
+}
+function openOpp(name) {
+  const k = oppKey(name);
+  const all = D.matches.filter(m => m.opp && m.res !== 'I' && oppKey(m.opp) === k);
+  const played = all.filter(m => ['W', 'D', 'L'].includes(m.res));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const next = all.find(m => m.res === 'up' && m.date >= today);
+  const r = record(played);
+  const label = (played[played.length - 1] || all[0])?.opp || name;
+  const pct = r.n ? Math.round(r.W / r.n * 100) : 0;
+  const by = (f, cmp) => played.length ? played.reduce((a, b) => cmp(f(b), f(a)) ? b : a) : null;
+  const best = by(m => m.gf - m.ga, (x, y) => x > y), worst = by(m => m.gf - m.ga, (x, y) => x < y);
+  const tally = {};
+  for (const m of played) for (const [n, l] of Object.entries(m.lines)) { const t = tally[n] ||= { n, g: 0, a: 0, mvp: 0, apps: 0 }; t.g += l.g || 0; t.a += l.a || 0; t.mvp += l.mvp ? 1 : 0; t.apps++; }
+  const stars = Object.values(tally).filter(t => t.g + t.a).sort((a, b) => b.g + b.a - a.g - a.a || b.g - a.g).slice(0, 5);
+  const venues = {}; for (const m of played) { const v = (m.venue || '').replace(/\s*\(.*\)$/, '').trim(); if (v) venues[v] = (venues[v] || 0) + 1; }
+  const vtop = Object.entries(venues).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const pill = m => `<span class="pill ${m.res}" title="${RES[m.res]} · ${ddmm(m.date)}/${m.year} · ${m.gf}–${m.ga}">${{ W: 'T', D: 'H', L: 'B' }[m.res]}</span>`;
+  const big = m => m ? `<b class="num">${m.gf}–${m.ga}</b> <span class="muted small">${ddmm(m.date)}/${m.year}</span>` : '—';
+  const wd = d => ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][d.getDay()];
+  const md = document.getElementById('modal');
+  md.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="Đối đầu ${esc(label)}">
+    <div class="head opp-head">
+      <div class="crest" aria-hidden="true">${esc(label.replace(/^fc\s*/i, '').split(/\s+/).map(w => /^\d+$/.test(w) ? w : w[0]).join('').slice(0, 4).toUpperCase())}</div>
+      <div style="min-width:0">
+        <div class="eyebrow" style="color:var(--band-muted)">Đối thủ${played.length ? ' · gặp lần đầu ' + ddmm(played[0].date) + '/' + played[0].year : ' · chưa từng gặp'}</div>
+        <h2>${esc(label)}</h2>
+        <div class="career num">
+          <div><b>${r.n}</b><span>Trận</span></div><div><b style="color:var(--win)">${r.W}</b><span>Thắng</span></div><div><b style="color:var(--draw)">${r.D}</b><span>Hoà</span></div><div><b style="color:var(--loss)">${r.L}</b><span>Bại</span></div><div><b>${r.gf}<span style="font-size:18px;color:var(--band-muted)">–${r.ga}</span></b><span>Bàn thắng–thua</span></div>
+        </div>
+      </div>
+      <button class="close" aria-label="Đóng" data-close>×</button>
+    </div>
+    <div class="body">
+      ${next ? `<section class="panel next">
+        <div class="date"><div class="eyebrow">${wd(next.date)}</div><b class="num">${ddmm(next.date)}</b><div class="small muted">${esc(next.time || '')}</div></div>
+        <div style="min-width:0"><div class="eyebrow">Trận tiếp theo</div><div class="vs">29K1FC <span class="muted">vs</span> ${esc(next.opp)}</div><div class="small muted">${esc(next.venue || 'Sân chưa chốt')}${next.keo ? ' · Kèo ' + esc(next.keo) : ''}</div></div>
+      </section>` : ''}
+      ${played.length ? `<div class="grid2">
+        <section class="panel"><h3>Tổng quan</h3>
+          <dl class="facts-list">
+            <dt>Tỉ lệ thắng</dt><dd><b class="num">${pct}%</b> <span class="muted small">(${r.W}/${r.n} trận)</span></dd>
+            <dt>Phong độ gần nhất</dt><dd><div class="form">${played.slice(-5).map(pill).join('')}</div></dd>
+            <dt>Thắng đậm nhất</dt><dd>${best && best.gf > best.ga ? big(best) : '<span class="muted">Chưa thắng</span>'}</dd>
+            <dt>Thua đậm nhất</dt><dd>${worst && worst.gf < worst.ga ? big(worst) : '<span class="muted">Chưa thua</span>'}</dd>
+            <dt>Bàn mỗi trận</dt><dd class="num">${(r.gf / r.n).toFixed(1)} ghi · ${(r.ga / r.n).toFixed(1)} thủng</dd>
+            ${vtop.length ? `<dt>Sân hay gặp</dt><dd>${vtop.map(([v, c]) => `${esc(v)} <span class="muted small">×${c}</span>`).join(', ')}</dd>` : ''}
+          </dl>
+        </section>
+        <section class="panel board"><h3>Khắc tinh của ${esc(label)}</h3>
+          ${stars.length ? `<ol>${stars.map((t, i) => `<li><span class="rk num${i < 3 ? ' m m' + (i + 1) : ''}">${i + 1}</span><div style="min-width:0"><button data-player="${esc(t.n)}">${esc(t.n)}</button><div class="muted small">${t.g} bàn · ${t.a} kiến tạo${t.mvp ? ' · ' + t.mvp + ' MVP' : ''} · ${t.apps} trận</div></div><span class="v num">${t.g + t.a}</span></li>`).join('')}</ol>` : '<p class="muted">Chưa có dữ liệu ghi bàn.</p>'}
+        </section>
+      </div>
+      <section class="panel"><h3>Lịch sử đối đầu · ${played.length} trận</h3>
+        ${[...played].reverse().map(m => matchRow(m, true)).join('')}
+      </section>` : '<section class="panel"><p class="muted" style="margin:0">Hai đội chưa đá trận nào với nhau.</p></section>'}
+    </div>
+  </div>`;
+  md.hidden = false; document.body.style.overflow = 'hidden';
+  md.querySelector('[data-close]').focus();
+}
+function closeModal() { const m = document.getElementById('modal'); m.hidden = true; m.innerHTML = ''; document.body.style.overflow = ''; }
+
+const VIEWS = { 'doi': viewHome, 'tran-dau': viewMatches, 'cau-thu': viewPlayers, 'bang-xep-hang': viewBoards, 'luat': viewRules, 'quy': viewFund };
+function route() { const h = location.hash.slice(1); return VIEWS[h] ? h : 'doi'; }
+function tabsHint() {
+  const t = document.getElementById('tabs');
+  t.classList.toggle('more-l', t.scrollLeft > 4);
+  t.classList.toggle('more-r', t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+}
+document.getElementById('tabs').addEventListener('scroll', tabsHint, { passive: true });
+addEventListener('resize', tabsHint);
+
+function render() {
+  if (!D) return;
+  applyLive();
+  const r = route();
+  document.getElementById('app').innerHTML = VIEWS[r]();
+  renderAcct();
+  document.querySelectorAll('#tabs a').forEach(a => a.getAttribute('href') === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const act = document.querySelector('#tabs a[aria-current]'), tb = document.getElementById('tabs');
+  if (act) { const x = act.getBoundingClientRect().left - tb.getBoundingClientRect().left; if (x < 0 || x + act.offsetWidth > tb.clientWidth - 64) tb.scrollLeft += x - (tb.clientWidth - act.offsetWidth) / 2; }
+  tabsHint();
+}
+
+document.addEventListener('click', e => {
+  const pop = e.target.closest('[data-pop]');
+  if (pop) {
+    const k = pop.dataset.pop;
+    ui.pop = ui.pop === k ? null : k;
+    if (ui.pop === 'bell') { const ids = notes(me()).map(n => n.id); ui.fresh = ids.filter(i => !readOf(me()).includes(i)); store.read[me()] = ids; save(); }
+    renderAcct(); return;
+  }
+  const go = e.target.closest('[data-go]');
+  if (go) { ui.pop = null; if (location.hash === go.dataset.go) render(); else location.hash = go.dataset.go; renderAcct(); return; }
+  if (ui.pop && !e.target.closest('#acct')) { ui.pop = null; renderAcct(); }
+  const act = e.target.closest('[data-act]');
+  if (act) { doAct(act.dataset.act, act.dataset.k); return; }
+  const ft = e.target.closest('[data-ftab]');
+  if (ft) { ui.fundTab = ft.dataset.ftab; render(); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => { cp.textContent = 'Đã sao chép ✓'; }, () => {}); return; }
+  const op = e.target.closest('[data-opp]');
+  if (op && !op.closest('.sheet .head')) { openOpp(op.dataset.opp); return; }
+  const pl = e.target.closest('[data-player]');
+  if (pl && !pl.closest('.sheet .head')) { openPlayer(pl.dataset.player); return; }
+  if (e.target.closest('[data-close]') || e.target.id === 'modal') { closeModal(); return; }
+  const b = e.target.closest('.seg[data-set] button');
+  if (b) { const k = b.parentElement.dataset.set; const v = b.dataset.v, prevPer = ui.mPer; ui[k] = /^\d{4}$/.test(v) ? +v : v; if (k === 'mPer') ui.mPer = +v; if (k === 'year' || k === 'filter') ui.mPage = 1; if (k === 'mPer') ui.mPage = Math.floor((ui.mPage - 1) * prevPer / ui.mPer) + 1; render(); }
+  const pb = e.target.closest('.pager button[data-page]');
+  if (pb && !pb.disabled) { ui.mPage = +pb.dataset.page; render(); pb.isConnected || document.querySelector('.pager')?.closest('.panel')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('modal').hidden) closeModal(); });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'loginform') return; e.preventDefault();
+  const n = document.getElementById('lg-name').value, err = document.getElementById('pwerr');
+  if (!n) err.textContent = 'Chọn tên của bạn.';
+  else if (CONFIG.api) {
+    err.textContent = 'Đang đăng nhập…';
+    api('login', { name: n, pw: document.getElementById('lg-pw').value })
+      .then(j => { store.user = j.name; store.token = j.token; store.claims = {}; ui.fundTab = 'me'; save(); loadFund(); render(); syncClaims(); })
+      .catch(x => { err.textContent = x.message; });
+  }
+  else err.textContent = 'Chưa kết nối được máy chủ quỹ.';
+});
+addEventListener('hashchange', () => { closeModal(); render(); scrollTo(0, 0); if (location.hash === '#quy') syncClaims(); });
+
+/* ---------- Tải dữ liệu ----------
+   Thống kê: đọc thẳng Sheet thống kê công khai (bản nhúng SNAPSHOT dùng khi không tải được).
+   Quỹ: Sheet quỹ để riêng tư, chỉ lấy qua Apps Script sau khi đăng nhập; giữ tạm trong trình duyệt đến khi đăng xuất. */
+let statsBook = SNAPSHOT ? SNAPSHOT.stats : null, savedAt = SNAPSHOT ? SNAPSHOT.savedAt : '';
+function rebuild() {
+  if (!statsBook) return;
+  try { D = build({ savedAt, stats: statsBook, fund: (store.token && store.fund) || [] }); } catch (e) { console.error(e); }
+  render();
+}
+let fundLoading = null;
+function loadFund() {
+  if (!CONFIG.api || !store.token) return Promise.resolve();
+  if (fundLoading) return fundLoading;
+  const tok = store.token; ui.fundErr = '';
+  const p = fundLoading = api('fund').then(j => {
+    if (store.token !== tok) return;   // đã đăng xuất / đổi người trong lúc chờ
+    store.fund = j.fund; save(); rebuild();
+  }).catch(e => {
+    if (store.token !== tok) return;
+    if (/đăng nhập lại/.test(e.message)) { store.user = store.token = store.fund = null; save(); }
+    else { console.warn(e); ui.fundErr = 'Không tải được Sổ quỹ: ' + e.message; }
+  }).finally(() => { if (fundLoading === p) fundLoading = null; rebuild(); });
+  return p;
+}
+async function loadNames() {
+  if (!CONFIG.api) return;
+  try { const j = await api('names'); if (JSON.stringify(j.names) !== JSON.stringify(store.names)) { store.names = j.names; save(); if (!me() && route() === 'quy') render(); } } catch (e) { console.warn(e); }
+}
+
+rebuild();
+syncClaims();
+loadFund();
+loadNames();
+(async () => {
+  try {
+    const stats = await fetchBook(CONFIG.statsSheet);
+    if (!stats.length) throw new Error('empty');
+    const n = new Date(), p = v => String(v).padStart(2, '0');
+    statsBook = stats; savedAt = `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}T${p(n.getHours())}:${p(n.getMinutes())}`;
+    live = true; rebuild();
+  } catch (e) {
+    if (!D) document.getElementById('app').innerHTML = '<main class="wrap view"><p class="muted">Không tải được dữ liệu từ Google Sheet. Kiểm tra Sheet thống kê đã chia sẻ "Bất kỳ ai có đường liên kết" chưa.</p></main>';
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>
